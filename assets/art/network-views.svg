@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="nv-grass" x2=".38" y2="1">
+    <stop stop-color="#408e3b"/><stop offset=".6" stop-color="#96c938"/><stop offset="1" stop-color="#cae552"/>
+  </linearGradient>
+  <linearGradient id="nv-earth">
+    <stop stop-color="#639838"/><stop offset=".48" stop-color="#8fbc32"/><stop offset=".5" stop-color="#3d7319"/><stop offset="1" stop-color="#648d25"/>
+  </linearGradient>
+  <linearGradient id="nv-leaf" x2="1" y2=".3">
+    <stop stop-color="#b7d92c"/><stop offset=".42" stop-color="#56ac3b"/><stop offset="1" stop-color="#11753e"/>
+  </linearGradient>
+  <linearGradient id="nv-pine" x2="1" y2=".12">
+    <stop stop-color="#3ace84"/><stop offset=".46" stop-color="#12af7d"/><stop offset="1" stop-color="#007563"/>
+  </linearGradient>
+  <linearGradient id="nv-warm" x2=".28" y2="1">
+    <stop stop-color="#ffe84b"/><stop offset=".6" stop-color="#ffb600"/><stop offset="1" stop-color="#f48100"/>
+  </linearGradient>
+  <linearGradient id="nv-rust" x2=".85" y2=".5">
+    <stop stop-color="#ff8928"/><stop offset="1" stop-color="#db3508"/>
+  </linearGradient>
+  <linearGradient id="nv-blue">
+    <stop stop-color="#05aacc"/><stop offset=".24" stop-color="#43dbfe"/><stop offset=".66" stop-color="#009fee"/><stop offset=".98" stop-color="#0263ac"/>
+  </linearGradient>
+  <linearGradient id="nv-glass" x2=".41" y2="1">
+    <stop stop-color="#3de3fa"/><stop offset="1" stop-color="#028ad3"/>
+  </linearGradient>
+  <linearGradient id="nv-teal" x2=".32" y2="1">
+    <stop stop-color="#50edce"/><stop offset=".56" stop-color="#00bbac"/><stop offset="1" stop-color="#008777"/>
+  </linearGradient>
+  <linearGradient id="nv-porcelain" x2=".23" y2=".92">
+    <stop stop-color="#b8ecf1"/><stop offset=".73" stop-color="#f2feff"/><stop offset="1" stop-color="#c1ebf1"/>
+  </linearGradient>
+  <linearGradient id="nv-slate">
+    <stop stop-color="#538eaa"/><stop offset=".24" stop-color="#87bbcd"/><stop offset=".49" stop-color="#4584a1"/><stop offset=".5" stop-color="#15486c"/><stop offset="1" stop-color="#2786a8"/>
+  </linearGradient>
+  <linearGradient id="nv-steel">
+    <stop stop-color="#13bdce"/><stop offset=".16" stop-color="#4bdfeb"/><stop offset=".48" stop-color="#0b91c4"/><stop offset=".51" stop-color="#085485"/><stop offset=".98" stop-color="#087ab4"/>
+  </linearGradient>
+  <linearGradient id="nv-trim">
+    <stop stop-color="#b6e9f1"/><stop offset=".28" stop-color="#f1ffff"/><stop offset=".48" stop-color="#c9f8ff"/><stop offset=".51" stop-color="#61b7dc"/><stop offset="1" stop-color="#8cdaee"/>
+  </linearGradient>
+  <radialGradient id="nv-water" cx=".3" cy=".23" r=".78">
+    <stop stop-color="#81ffff"/><stop offset=".38" stop-color="#08cff7"/><stop offset=".73" stop-color="#009fe6"/><stop offset="1" stop-color="#0368c1"/>
+  </radialGradient>
+  <radialGradient id="nv-shadow">
+    <stop stop-color="#00496a" stop-opacity=".46"/><stop offset="1" stop-color="#00496a" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="nv-blur" x="-.3" y="-.5" width="1.6" height="2">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <g id="nv-tree">
+    <ellipse cx="5" rx="13" ry="4" fill="url(#nv-shadow)"/>
+    <path d="M-1 0V-13h2V0Z" fill="#834b25"/>
+    <path d="M-8-12q0-6 6-19q2-4 4 0q6 13 6 19c0 9-16 9-16 0" fill="url(#nv-leaf)"/>
+  </g>
+  <g id="nv-fir">
+    <ellipse cx="5" rx="13" ry="4" fill="url(#nv-shadow)"/>
+    <path d="M-1 0V-13h2V0Z" fill="#744626"/>
+    <path d="M-8-12Q-8-19 0-36Q8-19 8-12Q8-5 0-5Q-8-5-8-12" fill="url(#nv-pine)"/>
+  </g>
+  <g id="nv-home">
+    <ellipse cx="3" cy="-6" rx="34" ry="13" fill="url(#nv-shadow)"/>
+    <path d="M0 0l-21-9v-18l21 9Z" fill="#fff3c8"/>
+    <path d="M0 0l18-8v-18l-8-9-10 14Z" fill="#db9c69"/>
+    <path d="M-9-4v-13l6 2v14Z" fill="#85512e"/>
+    <path d="M-18-12v-7l5 2v7Zm23 5v-7l7-3v7Z" fill="#2084ab" stroke="#fff0c2"/>
+    <path d="M-24-27l11-17 24 10-12 17Z" fill="url(#nv-rust)"/>
+    <path d="M-13-44l10 8 24 10-10-8Z" fill="#ff9a3f"/>
+    <path d="M-24-27l23 10 12-17 10 8v3l-10-8L0-14l-24-10Z" fill="#b73400"/>
+    <path d="M-9-35v-7l-5-2v7Z" fill="#ffc274"/>
+    <path d="M-9-35v-7l3-1v5Z" fill="#a7511d"/>
+  </g>
+  <g id="nv-pin">
+    <ellipse rx="12" ry="5.2" fill="url(#nv-shadow)"/>
+    <path d="M0-3C-4-8-15-20-15-30a16 16 0 0 1 32 0C17-20 5-8 0-3" fill="#005886"/>
+    <path d="M-2-3C-7-9-18-20-18-30a16 16 0 0 1 32 0c0 10-10 20-16 27" fill="url(#nv-glass)"/>
+    <circle cx="-2" cy="-30" r="8" fill="white"/>
+    <circle cx="-2" cy="-30" r="5" fill="#00b3c7"/>
+  </g>
+  <g id="nv-light">
+    <ellipse rx="7" ry="4.5" fill="white" stroke="#00b4c0" stroke-width="2.5"/>
+    <ellipse rx="3.3" ry="2.2" fill="#00b4bc"/>
+  </g>
+  <g id="nv-windows">
+    <path d="M4 0h6v7H4zm10 0h6v7h-6zm10 0h6v7h-6Z"/>
+    <path d="M4 .3h6m4 0h6m4 0h6" stroke="#11526c" stroke-width="1" opacity=".6"/>
+  </g>
+  <path id="nv-link" d="M108 104q31 27 58 3t49-1" fill="none" stroke-linecap="round"/>
+</defs>
+
+<symbol id="ecosystem" viewBox="0 0 360 168">
+  <!-- Utility office and its courtyard. -->
+  <path d="M21 101l67-27 72 28-72 29Z" fill="#138092" opacity=".27" filter="url(#nv-blur)"/>
+  <path d="M19 89l69 29 69-29v11l-69 29-69-29Z" fill="url(#nv-slate)"/>
+  <path d="M19 89l69-29 69 29-69 29Z" fill="url(#nv-porcelain)" stroke="white"/>
+  <path d="M43 83l49-19 47 19-48 21Z" fill="url(#nv-grass)"/>
+  <path d="M34 90l49 21 12-5-50-21Z" fill="#546e77"/>
+  <path d="M40 88l49 21" stroke="white" stroke-dasharray="5 4" stroke-width="1.5"/>
+  <use href="#nv-fir" x="45" y="82"/>
+  <ellipse cx="92" cy="87" rx="51" ry="17" fill="url(#nv-shadow)"/>
+  <path d="M56 83l34 14 34-14V29L90 43 56 29Z" fill="url(#nv-slate)"/>
+  <g transform="translate(56 39) skewY(22.4)">
+    <use href="#nv-windows" fill="#ffed97"/>
+    <use href="#nv-windows" y="11" fill="#fff"/>
+    <use href="#nv-windows" y="22" fill="#d2f9ff"/>
+    <path d="M10 44V32h15v12Z" fill="#12486b"/>
+    <path d="M12 44V34h4v10Zm7 0V34h4v10Z" fill="#42e1f6"/>
+    <path d="M6 32h21" stroke="white" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(90 53) skewY(-22.4)" fill="#50eaff">
+    <use href="#nv-windows"/>
+    <use href="#nv-windows" y="11"/>
+    <use href="#nv-windows" y="22"/>
+    <use href="#nv-windows" y="33"/>
+  </g>
+  <path d="M54 29l36 15 36-15v6L90 50 54 35Z" fill="url(#nv-trim)"/>
+  <path d="M54 29L90 14l36 15-36 15Z" fill="url(#nv-porcelain)" stroke="white"/>
+  <path d="M69 23l21 8 21-8v6l-21 8-21-8Z" fill="url(#nv-steel)"/>
+  <path d="M69 23l21-8 21 8-21 8Z" fill="#42d6f9"/>
+  <path d="M90 23V9" stroke="#14729a" stroke-width="1.8"/>
+  <path d="M91 9l12 4-12 4Z" fill="#05aecc"/>
+  <use href="#nv-tree" x="132" y="90"/>
+  <use href="#nv-fir" transform="translate(123 95) scale(.67)"/>
+
+  <!-- Rural supply, channels and village homes. -->
+  <path d="M174 121l84-32 83 35-83 33Z" fill="#247d86" opacity=".3" filter="url(#nv-blur)"/>
+  <path d="M170 111l88 37 88-37v10l-88 37-88-37Z" fill="url(#nv-earth)"/>
+  <path d="M170 111l88-37 88 37-88 37Z" fill="url(#nv-grass)"/>
+  <path d="M205 126l87-38 15 7-87 37Z" fill="#dcfbbe"/>
+  <path d="M208 127l87-38 10 5-87 37Z" fill="url(#nv-glass)"/>
+  <path d="M215 128l48-21m-26 14 49-21" stroke="#96f5f5" stroke-width="1.7"/>
+  <path d="M201 98l84 39 11-5-84-39Z" fill="#f7d082"/>
+  <path d="M235 110l22 10 15-7-22-10Z" fill="#4589a5"/>
+  <path d="M235 107l22 10 15-7-22-10Z" fill="#bae8e3"/>
+  <path d="M235 107v3l22 10v-3Z" fill="#225f81"/>
+  <path d="M236 104v5m21 4v5m-21-14 21 9m-10-5v5m4-13 19 8m-10-4v4m10-1v3m-19-11v4" fill="none" stroke="white" stroke-width="1.4"/>
+  <path d="M232 133l18-8 27 11-19 8Z" fill="#7b6318"/>
+  <path d="M235 133l16-7m-11 9 16-7m-11 9 16-7m-11 9 16-7m-11 9 16-7m-11 9 15-7" fill="none" stroke="#d4ed4d" stroke-width="1.6"/>
+  <use href="#nv-fir" x="217" y="98"/>
+  <use href="#nv-home" transform="translate(231 107) scale(-.91 .91)"/>
+  <use href="#nv-tree" transform="translate(324 111) scale(.86)"/>
+  <use href="#nv-home" transform="translate(302 115) scale(.88 .88)"/>
+  <use href="#nv-fir" transform="translate(286 122) scale(.67)"/>
+  <ellipse cx="269" cy="94" rx="24" ry="6" fill="url(#nv-shadow)"/>
+  <path d="M255 94l3-31h16l4 31m-21-4 19-23m-18 0 19 23" stroke="#4d939a" stroke-width="3" fill="none"/>
+  <path d="M255 94l3-31h16l4 31m-21-4 19-23m-18 0 19 23" stroke="#ddf8eb" stroke-width="1.6" fill="none"/>
+  <path d="M249 40v23q17 12 35 0V40Z" fill="url(#nv-blue)"/>
+  <path d="M249 54q17 12 35 0m-35 5q17 12 35 0" stroke="#7af4ff" stroke-width="1.6" fill="none"/>
+  <ellipse cx="266.5" cy="40" rx="17.5" ry="6.4" fill="#86e8ff" stroke="#d3f7ff" stroke-width="1.5"/>
+  <ellipse cx="266.5" cy="39" rx="7" ry="2.5" fill="#0e98c7"/>
+  <use href="#nv-link" stroke="white" stroke-width="6.5"/>
+  <use href="#nv-link" stroke="#009da9" stroke-width="3.5" stroke-dasharray="4 7"/>
+  <use href="#nv-light" x="108" y="104"/>
+  <use href="#nv-light" x="215" y="106"/>
+  <use href="#nv-pin" transform="translate(176 95) scale(.89)"/>
+</symbol>
+
+<defs>
+  <path id="nv-top" d="M-61-4l54-23q7-3 14 0L61-4q7 4 0 8L7 27q-7 3-14 0L-61 4q-7-4 0-8"/>
+  <path id="nv-side" d="M-65 0l65 26L65 0v13q0 3-4 5L7 41q-7 3-14 0l-54-23q-4-2-4-5Z"/>
+  <g id="nv-rack">
+    <use href="#nv-side" fill="url(#nv-steel)"/>
+    <use href="#nv-side" transform="scale(1 .78)" fill="url(#nv-trim)"/>
+    <use href="#nv-top" fill="url(#nv-porcelain)" stroke="white" stroke-width="1.1"/>
+    <g transform="translate(-54 11) skewY(23)">
+      <rect width="36" height="7" rx="3.5" fill="#044467"/>
+      <circle cx="4.5" cy="3.5" r="2.1" fill="#27f4c9"/>
+      <circle cx="11" cy="3.5" r="2.1" fill="#ffd227"/>
+      <path d="M18 3.5h13" stroke="#438bba" stroke-width="2"/>
+    </g>
+    <path d="M18 26l32-13M18 30l32-13" stroke="#064675" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="nv-db">
+    <path d="M-21 0v11c0 11 42 11 42 0V0Z" fill="url(#nv-blue)"/>
+    <path d="M-21 10c0 11 42 11 42 0" fill="none" stroke="#0070b4" stroke-width="2.5"/>
+    <ellipse rx="21" ry="8" fill="#a7f4fe" stroke="white" stroke-width="1"/>
+    <circle cx="10" cy="12" r="2.2" fill="#ffda25"/>
+  </g>
+  <g id="nv-board">
+    <use href="#nv-side" fill="url(#nv-steel)"/>
+    <use href="#nv-top" fill="url(#nv-porcelain)" stroke="white" stroke-width="1.5"/>
+  </g>
+  <path id="nv-tracks" d="M37 95l48-20 52 23M17 88l68-28 40 17M58 116l61 25 35-16M81 110l31 13 25-11M73 135l42 18 24-10M301 111l-43 18-44-18M342 111l-73 31-58-25M218 85l43-18 48 20M223 71l36-15 19 8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<symbol id="architecture" viewBox="0 0 360 168">
+  <!-- Connections between the reporting device, processing layers and data store. -->
+  <use href="#nv-tracks" stroke="white" stroke-width="5"/>
+  <use href="#nv-tracks" stroke="#33c0cc" stroke-width="2.5"/>
+  <use href="#nv-light" x="17" y="88"/>
+  <use href="#nv-light" x="73" y="135"/>
+  <use href="#nv-light" x="139" y="143"/>
+  <use href="#nv-light" x="342" y="111"/>
+  <use href="#nv-light" x="278" y="64"/>
+  <path d="M117 122l64 28 64-28-64-28Z" fill="#037799" filter="url(#nv-blur)" opacity=".32"/>
+  <use href="#nv-rack" x="180" y="104"/>
+  <use href="#nv-rack" x="180" y="84"/>
+  <use href="#nv-rack" x="180" y="64"/>
+  <use href="#nv-side" transform="translate(180 59) scale(.72 .64)" fill="url(#nv-steel)"/>
+  <use href="#nv-top" transform="translate(180 59) scale(.72 .64)" fill="url(#nv-teal)" stroke="#adffff" stroke-width="2"/>
+  <ellipse cx="180" cy="59" rx="29" ry="9" fill="url(#nv-shadow)"/>
+  <ellipse cx="180" cy="59" rx="23" ry="7" fill="none" stroke="#a2ffff" stroke-width="2"/>
+  <path d="M180 5C177 12 159 30 159 40A21 21 0 0 0 201 40C201 29 184 12 180 5Z" fill="url(#nv-water)" stroke="white" stroke-width="1.5"/>
+  <path d="M173 27Q165 38 168 45" stroke="white" opacity=".9" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M179 56q14 0 17-13" stroke="#52eaff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="62" cy="114" rx="45" ry="18" fill="url(#nv-shadow)"/>
+  <use href="#nv-board" transform="translate(62 98) scale(.63)"/>
+  <ellipse cx="62" cy="100" rx="32" ry="11" fill="url(#nv-shadow)"/>
+  <use href="#nv-db" x="62" y="83"/>
+  <use href="#nv-db" x="62" y="69"/>
+  <use href="#nv-db" x="62" y="55"/>
+  <ellipse cx="62" cy="55" rx="15" ry="5" fill="url(#nv-glass)"/>
+  <ellipse cx="297" cy="110" rx="45" ry="18" fill="url(#nv-shadow)"/>
+  <use href="#nv-board" transform="translate(297 94) scale(.64)"/>
+  <ellipse cx="297" cy="95" rx="30" ry="11" fill="url(#nv-shadow)"/>
+  <g transform="translate(273 41) skewY(-20)">
+    <rect x="5" y="4" width="41" height="68" rx="6" fill="#167f9d"/>
+    <rect width="41" height="68" rx="6" fill="#103d62"/>
+    <rect x="3" y="3" width="35" height="60" rx="4" fill="url(#nv-porcelain)"/>
+    <rect x="13" y="2" width="15" height="4" rx="2" fill="#103d62"/>
+    <path d="M9 53h23" stroke="#96d7db" stroke-width="3" stroke-linecap="round"/>
+    <rect x="9" y="39" width="5" height="10" fill="url(#nv-warm)"/>
+    <rect x="18" y="33" width="5" height="16" fill="url(#nv-glass)"/>
+    <rect x="27" y="26" width="5" height="23" fill="url(#nv-teal)"/>
+    <path d="M10 20h12m-12 5h8" stroke="#1596b0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <circle cx="317" cy="38" r="12" fill="url(#nv-teal)" stroke="white" stroke-width="2"/>
+  <path d="M312 38l4 4 7-9" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</symbol>
+<defs>
+  <linearGradient id="nv-road" x2=".8" y2="1">
+    <stop stop-color="#48cada"/><stop offset=".37" stop-color="#008797"/><stop offset=".64" stop-color="#26c4bd"/><stop offset="1" stop-color="#008db3"/>
+  </linearGradient>
+  <path id="nv-journey" d="M61 69C113 88 127 39 184 56S207 87 177 97S119 124 159 139S240 101 295 124" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g id="nv-stage">
+    <ellipse cy="13" rx="54" ry="17" fill="url(#nv-shadow)"/>
+    <path d="M-41 0v9c0 22 82 22 82 0V0Z" fill="url(#nv-steel)"/>
+    <path d="M-41 0v5c0 22 82 22 82 0V0Z" fill="url(#nv-trim)"/>
+    <ellipse rx="41" ry="16.4" fill="url(#nv-porcelain)" stroke="white" stroke-width="1.3"/>
+    <ellipse rx="32" ry="12.3" fill="url(#nv-grass)"/>
+    <ellipse rx="24" ry="8" fill="#f1ffff"/>
+    <ellipse rx="14" ry="4.5" fill="url(#nv-teal)"/>
+  </g>
+  <g id="nv-cloud">
+    <path d="M-21 0c-13-1-15-16-2-17q3-10 13-8c11-14 29-10 30 5 14-1 18 19 4 20Z" fill="url(#nv-porcelain)" stroke="#a2e0ec"/>
+  </g>
+</defs>
+
+<symbol id="roadmap" viewBox="0 0 360 168">
+  <!-- A winding path links the departure point, milestone and destination. -->
+  <use href="#nv-cloud" transform="translate(135 29) scale(.56)"/>
+  <circle cx="286" cy="30" r="14" fill="url(#nv-warm)"/>
+  <use href="#nv-cloud" transform="translate(275 50) scale(.84)"/>
+  <use href="#nv-journey" transform="translate(0 9)" stroke="#007396" stroke-width="17" opacity=".22" filter="url(#nv-blur)"/>
+  <use href="#nv-journey" transform="translate(0 5)" stroke="#056281" stroke-width="17"/>
+  <use href="#nv-journey" stroke="url(#nv-road)" stroke-width="18"/>
+  <use href="#nv-journey" stroke="white" stroke-width="2.4" stroke-dasharray="6 8"/>
+  <use href="#nv-stage" transform="translate(61 69)"/>
+  <use href="#nv-fir" transform="translate(38 71) scale(.9)"/>
+  <use href="#nv-tree" transform="translate(83 73) scale(.58)"/>
+  <path d="M61 69V10" stroke="#134f70" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M62 14c15-10 27 8 44-1l-8 13 7 10c-17 10-28-10-43 0Z" fill="url(#nv-warm)"/>
+  <path d="M79 13q5 13 0 21l8 3q5-10 0-21Z" fill="#e18300" opacity=".54"/>
+  <circle cx="61" cy="9" r="3.2" fill="#ffbc17"/>
+  <path d="M61 69V13" stroke="#69bacc" stroke-width=".9"/>
+  <ellipse cx="99" cy="129" rx="27" ry="10" fill="url(#nv-shadow)"/>
+  <ellipse cx="99" cy="126" rx="23" ry="8.5" fill="url(#nv-grass)"/>
+  <use href="#nv-fir" transform="translate(101 122) scale(.99)"/>
+  <use href="#nv-tree" transform="translate(87 128) scale(.86)"/>
+  <use href="#nv-fir" transform="translate(111 129) scale(.58)"/>
+  <use href="#nv-stage" transform="translate(177 97) scale(.71)"/>
+  <path d="M177 96V57" stroke="#005e78" stroke-width="4.8"/>
+  <path d="M177 93V52" stroke="#3adae2" stroke-width="1.6"/>
+  <path d="M148 46l12-10h41v21h-41Z" fill="#006165"/>
+  <path d="M148 43l12-10h41v20h-41Z" fill="url(#nv-teal)"/>
+  <path d="M166 43h23m-23 0 6-5m-6 5 6 5" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="247" cy="94" rx="18" ry="7" fill="url(#nv-shadow)"/>
+  <ellipse cx="246" cy="91" rx="15" ry="6" fill="url(#nv-grass)"/>
+  <use href="#nv-tree" transform="translate(241 89) scale(.91)"/>
+  <use href="#nv-fir" transform="translate(252 94) scale(.64)"/>
+  <use href="#nv-stage" transform="translate(295 124) scale(1.1)"/>
+  <use href="#nv-tree" transform="translate(267 125) scale(.82)"/>
+  <use href="#nv-fir" transform="translate(323 122) scale(1.23)"/>
+  <use href="#nv-pin" transform="translate(295 124) scale(1.32)"/>
+</symbol>
+</svg>

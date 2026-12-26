@@ -18,6 +18,11 @@
   const toggle = find('.menu-toggle');
   const more = menu.querySelector('details');
   const pages = all('main > section[id]');
+  const homeTitle = document.title;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const svg = find('#isoscene');
+  const fieldMotion = find('#motion');
+  let paused = reduced.matches;
   let active = 'top';
   let trigger = picker;
 
@@ -200,6 +205,9 @@
   find('.quarterly').addEventListener('click', () => chooseFlow('quarterly', true));
 
   function syncMotion() {
+    document.body.classList.toggle('paused', paused);
+    fieldMotion.textContent = paused ? 'ادامهٔ حرکت' : 'توقف حرکت';
+    fieldMotion.setAttribute('aria-pressed', String(paused));
     motion.setAttribute('aria-pressed', String(paused));
     motion.title = paused ? 'ادامه حرکت نمودار' : 'توقف حرکت نمودار';
     motion.setAttribute('aria-label', motion.title);
@@ -214,9 +222,10 @@
       syncMotion();
     }).observe(network);
   }
-  motion.addEventListener('click', () => { paused = !paused; applyMotion(); syncMotion(); });
-  find('#motion').addEventListener('click', syncMotion);
-  reduced.addEventListener?.('change', e => { paused = e.matches; applyMotion(); syncMotion(); });
+  for (const control of [motion, fieldMotion]) {
+    control.addEventListener('click', () => { paused = !paused; syncMotion(); });
+  }
+  reduced.addEventListener?.('change', e => { paused = e.matches; syncMotion(); });
   document.addEventListener('visibilitychange', syncMotion);
 
   function toggleMenu(open) {
@@ -251,13 +260,14 @@
   function route(event) {
     const target = pages.find(el => '#'+el.id === location.hash)?.id || 'top';
     if (active !== target) {
-      if (active === 'journey') stopPlay();
+      if (active === 'journey' && typeof stopPlay === 'function') stopPlay();
       if (active === 'top') { overview(false); setFlow('all'); }
     }
     active = target;
+    const label = find('#' + active + ' .crumb span');
+    document.title = label ? label.textContent + ' | NWW Intelligence' : homeTitle;
     pages.forEach(page => {
       page.hidden = page.id !== active;
-      page.classList.toggle('view-in', !!event && !reduced.matches && !page.hidden && active !== 'top');
     });
     find('.indicators').hidden = active !== 'top';
     menu.querySelectorAll('a').forEach(link => {
@@ -268,8 +278,16 @@
     syncMotion();
     if (event) focusPage();
   }
-  menu.addEventListener('click', e => {
-    if (e.target.closest('a')?.hash === '#'+active) focusPage();
+  find('.skip').addEventListener('click', e => {
+    e.preventDefault();
+    focusPage();
+  });
+  document.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest('a')?.getAttribute('href') === '#' + active) {
+      e.preventDefault();
+      focusPage();
+    }
   });
   window.addEventListener('hashchange', route);
   picker.value = 'overview';

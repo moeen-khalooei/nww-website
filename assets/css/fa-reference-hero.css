@@ -208,7 +208,7 @@
   top:44.1cqw; left:73%; height:8.4cqw; width:25.3%; direction:ltr; text-align:right;
   grid-template-columns:5.9cqw auto; column-gap:.5cqw; padding-inline:.85cqw 1.7cqw;
 }
-[data-actor=core] img { grid-row:1/3; width:100%; height:auto }
+#hero-pyramid [data-actor=core] img { grid-row:1/3; width:100%; height:auto }
 #hero-pyramid [data-actor=core] b, #hero-pyramid [data-actor=core] small { direction:rtl }
 #hero-pyramid [data-actor=core] b { font-size:1.7cqw }
 #hero-pyramid .health-levels button {
@@ -319,7 +319,7 @@
   .mast-inner { display:flex; justify-content:space-between; gap:12px; min-height:60px }
   .masthead .menu-toggle {
     display:grid; place-items:center; height:42px; width:42px; color:#06475a; flex:none;
-    background:#e0f6fa; border:1px solid #b5e7f1;
+    background:#e0f6fa; border:1px solid #b5e7f1; border-radius:11px;
   }
   #main-nav {
     display:none; position:absolute; top:100%; right:2%; width:min(96%,480px);
