@@ -2,9 +2,9 @@
   'use strict';
   const lang = document.documentElement.lang;
   const words = {
-    fa:['گزارش هفتگی کشور','آرشیو · ۱۲ تا ۱۸ دسامبر ۲۰۲۶ · اتصال زنده فعال نیست','تداوم کلی گزارش‌دهی','گروه‌های قابل مقایسه از کل گروه‌ها','پیام‌های غیربات','مقادیر عددی کلر استخراج‌شده','منبع و روش محاسبه','آخرین به‌روزرسانی','داده‌ها به‌روز نیستند','آمار ناقص است','ارتباط برقرار نشد. آمار آرشیوی نمایش داده می‌شود.','این شاخص‌ها روند ثبت گزارش را نشان می‌دهند. ارزیابی کیفیت آب به بررسی میدانی نیاز دارد.'],
-    ar:['التقرير الأسبوعي الوطني','الأرشيف · ١٢–١٨ ديسمبر ٢٠٢٦ · الاتصال المباشر غير مفعّل','انتظام الإبلاغ الإجمالي','المجموعات القابلة للمقارنة من إجمالي المجموعات','رسائل المستخدمين','قراءات الكلور الرقمية المستخرجة','المصدر وطريقة الحساب','آخر تحديث','البيانات قديمة','البيانات غير مكتملة','تعذّر الاتصال. تُعرض بيانات الأرشيف.','تصف المؤشرات انتظام الإبلاغ. يتطلب تقييم جودة المياه فحوصًا ميدانية.'],
-    en:['National weekly report','Archive · 12–18 December 2026 · Live updates off','Overall reporting continuity','Comparable groups / total groups','Messages from people','Numeric chlorine readings extracted','Source and method','Last updated','Updates delayed','Partial data','Connection unavailable. Showing the archive.','These figures describe reporting activity. Assessing water quality requires field checks.']
+    fa:['گزارش هفتگی کشور','آرشیو · ۱۲ تا ۱۸ دسامبر ۲۰۲۶ · اتصال زنده فعال نیست','تداوم عملکرد','گروه‌های قابل مقایسه از کل گروه‌ها','پیام‌های غیربات','مقادیر عددی کلر استخراج‌شده','منبع و روش محاسبه','آخرین به‌روزرسانی','داده‌ها به‌روز نیستند','آمار ناقص است','ارتباط برقرار نشد. آمار آرشیوی نمایش داده می‌شود.','این شاخص‌ها روند ثبت گزارش را نشان می‌دهند. ارزیابی کیفیت آب به بررسی میدانی نیاز دارد.'],
+    ar:['التقرير الأسبوعي الوطني','الأرشيف · ١٢–١٨ ديسمبر ٢٠٢٦ · الاتصال المباشر غير مفعّل','استمرارية الأداء','المجموعات القابلة للمقارنة من إجمالي المجموعات','رسائل المستخدمين','قراءات الكلور الرقمية المستخرجة','المصدر وطريقة الحساب','آخر تحديث','البيانات قديمة','البيانات غير مكتملة','تعذّر الاتصال. تُعرض بيانات الأرشيف.','تصف المؤشرات انتظام الإبلاغ. يتطلب تقييم جودة المياه فحوصًا ميدانية.'],
+    en:['National weekly report','Archive · 12–18 December 2026 · Live updates off','Reporting continuity','Comparable groups / total groups','Messages from people','Numeric chlorine readings extracted','Source and method','Last updated','Updates delayed','Partial data','Connection unavailable. Showing the archive.','These figures describe reporting activity. Assessing water quality requires field checks.']
   }[lang];
   const linkLanguage = () => document.querySelectorAll('[data-lang]').forEach(a => {a.hash=location.hash});
   linkLanguage();
@@ -92,22 +92,22 @@
   if(!self||!section)return;
   const lang=(document.documentElement.lang||'en').split('-')[0];
   const t=({
-    fa:['شاخص‌های آنلاین ثبت‌شده','اتصال زنده هنوز فعال نشده است.','پیام انسانی ذخیره‌شده','گروه در آخرین رتبه‌بندی ذخیره‌شده','شرکت دارای نام مشخص در رتبه‌بندی','تداوم مستقیم','تداوم کلی','آخرین انتشار','داده با تأخیر','ارتباط برقرار نشد','دوره رتبه‌بندی','دوره پیام‌ها','تداوم فقط از گزارش ملی تأییدشده منتشر می‌شود.','این اعداد ثبت فعالیت را نشان می‌دهند، نه تأیید سلامت آب.'],
-    ar:['المؤشرات المسجلة المباشرة','الاتصال المباشر غير مفعّل بعد.','رسائل المستخدمين المحفوظة','المجموعات في آخر تصنيف محفوظ','الشركات محددة الاسم في التصنيف','انتظام الإبلاغ المباشر','انتظام الإبلاغ الإجمالي','آخر نشر','تأخر البيانات','تعذّر الاتصال','فترة التصنيف','فترة الرسائل','لا ينشر الانتظام إلا من تقرير وطني معتمد.','تعكس الأرقام نشاط الإبلاغ ولا تثبت سلامة المياه.'],
-    en:['Online recorded indicators','Live connection is not configured yet.','Stored human messages','Groups in latest stored ranking','Named utilities in latest stored ranking','Direct continuity','Overall continuity','Last published','Delayed data','Connection unavailable','Ranking period','Message period','Continuity requires an approved national report.','These figures describe reporting activity, not certification of water safety.']
+    fa:['شاخص‌های آنلاین ثبت‌شده','اتصال زنده هنوز فعال نشده است.','پیام انسانی ذخیره‌شده','گروه در رتبه‌بندی','شرکت دارای نام مشخص','','تداوم عملکرد','آخرین انتشار','داده با تأخیر','ارتباط برقرار نشد','دوره رتبه‌بندی','دوره پیام‌ها','تداوم عملکرد جاری هنوز در دسترس نیست.','این اعداد ثبت فعالیت را نشان می‌دهند، نه تأیید سلامت آب.'],
+    ar:['المؤشرات المسجلة المباشرة','الاتصال المباشر غير مفعّل بعد.','رسائل المستخدمين المحفوظة','المجموعات في آخر تصنيف محفوظ','الشركات محددة الاسم في التصنيف','','استمرارية الأداء','آخر نشر','تأخر البيانات','تعذّر الاتصال','فترة التصنيف','فترة الرسائل','استمرارية الأداء الحالية غير متاحة بعد.','تعكس الأرقام نشاط الإبلاغ ولا تثبت سلامة المياه.'],
+    en:['Online recorded indicators','Live connection is not configured yet.','Stored human messages','Groups in latest stored ranking','Named utilities in latest stored ranking','','Reporting continuity','Last published','Delayed data','Connection unavailable','Ranking period','Message period','Current reporting continuity is not available yet.','These figures describe reporting activity, not certification of water safety.']
   })[lang]||null;
   if(!t)return;
   const root=document.createElement('article');
   root.className='panel national';root.style.marginBlock='1rem';root.id='live-national-metrics';
   const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value||'';parent.append(el);return el};
   const h=add(root,'h3',t[0]), status=add(root,'p',t[1]);status.setAttribute('role','status');
-  const list=add(root,'dl');const cells=t.slice(2,7).map(label=>{const cell=add(list,'div');add(cell,'dt',label);return add(cell,'dd','—')});
+  const list=add(root,'dl');const cells=[...t.slice(2,5),t[6]].map(label=>{const cell=add(list,'div');add(cell,'dt',label);return add(cell,'dd','—')});
   list.hidden=true;
   const periods=add(root,'p',''),note=add(root,'p',t[12]);add(root,'p',t[13]);
   const wrap=section.querySelector('.wrap.content')||section.querySelector('.wrap')||section;
   const anchor=section.querySelector('.subheading')||section.querySelector('.evidence-grid');
   if(anchor)anchor.before(root);else wrap.append(root);
-  const fmt=n=>n.toLocaleString(lang);
+  const fmt=n=>Number.isFinite(n)?n.toLocaleString(lang):'—';
   const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
   const count=n=>Number.isSafeInteger(n)&&n>=0;
   let latest=null,busy=false;
@@ -140,7 +140,7 @@
     (strong.querySelector('.count-display')||strong).textContent=value;
     if(strong.hasAttribute('aria-label'))strong.setAttribute('aria-label',value);
     const title=cardLabel(card);if(title)title.textContent=label;
-    const small=card.querySelector('small');if(small)small.textContent=period;
+    const small=card.querySelector('small');if(small){small.hidden=true;small.style.display='none';}if(period)card.title=period;
   }
   function heroStatus(text){
     if(lang==='fa'){
@@ -149,6 +149,10 @@
       for(const h of document.querySelectorAll('.rail-activity .activity-header p,.proof-strip .proof-header p'))h.textContent=text;
     }
   }
+  const provisionalWord={fa:'برآورد جاری',ar:'تقدير حالي',en:'Provisional current week'}[lang];
+  const coverageWord={fa:'گروه قابل مقایسه از',ar:'مجموعة قابلة للمقارنة من',en:'comparable groups out of'}[lang];
+  const rate=n=>Number.isFinite(n)?n.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+(lang==='en'?'%':'٪'):'—';
+  function coverageText(c){return c?provisionalWord+' · '+date(c.start)+' – '+date(c.end)+' · '+fmt(c.comparable)+' '+coverageWord+' '+fmt(c.groups):t[12]}
   function drawHero(x,failed,stale,stamp){
     const msgPeriod=date(x.messages.start)+' – '+date(x.messages.end);
     const rankPeriod=date(x.report.start)+' – '+date(x.report.end);
@@ -157,26 +161,16 @@
       setCard(cards[0],x.messages.count,t[2],msgPeriod);
       setCard(cards[1],x.report.groups,t[3],rankPeriod);
       setCard(cards[2],x.report.companies,t[4],rankPeriod);
-      if(lang==='fa'){
-        if(x.weekly){
-          setCard(cards[3],x.weekly.direct,t[5]+' آبداران',rankPeriod);
-          const v=x.weekly.direct.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+'٪';
-          const target=cards[3].querySelector('strong');
-          (target.querySelector('.count-display')||target).textContent=v;target.setAttribute('aria-label',v);
-        }else{
-          setCard(cards[3],66.22,'تداوم مستقیم آبداران (تاریخی)',heroWords.archive);
-          const target=cards[3].querySelector('strong');
-          const value=(66.22).toLocaleString('fa',{minimumFractionDigits:2,maximumFractionDigits:2})+'٪';
-          (target.querySelector('.count-display')||target).textContent=value;target.setAttribute('aria-label',value);
-        }
-      }else{
-        const title=cardLabel(cards[3]);if(title)title.textContent=heroWords.membership;
-      }
+      const c=x.current;
+      setCard(cards[3],c?.overall,t[6],coverageText(c));
+      const target=cards[3].querySelector('strong');
+      if(target){const value=rate(c?.overall);(target.querySelector('.count-display')||target).textContent=value;target.setAttribute('aria-label',value);}
+
     }
     const time=new Date(stamp).toLocaleString(lang==='fa'?'fa-IR-u-ca-persian':lang,{timeZone:'Asia/Tehran',dateStyle:'medium',timeStyle:'short'});
-    heroStatus((failed?heroWords.offline:stale?heroWords.delayed:heroWords.fresh)+' · '+time);
+    heroStatus((failed?heroWords.offline:stale?heroWords.delayed:heroWords.fresh)+' · '+time+(x.current?' · '+provisionalWord:''));
     const note=document.querySelector('.cockpit-note');
-    if(note)note.textContent=t[11]+': '+msgPeriod+' · '+t[10]+': '+rankPeriod+' · '+heroWords.membership;
+    if(note)note.textContent=t[11]+': '+msgPeriod+' · '+t[10]+': '+rankPeriod+(x.current?' · '+coverageText(x.current):'');
   }
 
   function draw(x,failed=false){
@@ -184,14 +178,19 @@
     const stale=Date.now()-stamp>15*60000||Date.now()-Date.parse(x.messages.end+'T23:59:59Z')>48*3600000;
     status.textContent=[t[7]+': '+new Date(stamp).toLocaleString(lang,{timeZone:'Asia/Tehran',timeZoneName:'short'}),stale?t[8]:'',failed?t[9]:''].filter(Boolean).join(' · ');
     list.hidden=false;[x.messages.count,x.report.groups,x.report.companies].forEach((n,i)=>cells[i].textContent=fmt(n));
-    [x.weekly?.direct,x.weekly?.overall].forEach((n,i)=>cells[i+3].textContent=Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:2})+'%':'—');
+    cells[3].textContent=rate(x.current?.overall);
     drawHero(x,failed,stale,stamp);
-    note.hidden=!!x.weekly;periods.textContent=t[10]+': '+date(x.report.start)+' – '+date(x.report.end)+' | '+t[11]+': '+date(x.messages.start)+' – '+date(x.messages.end);
+    note.hidden=false;note.textContent=coverageText(x.current);periods.textContent=t[10]+': '+date(x.report.start)+' – '+date(x.report.end)+' | '+t[11]+': '+date(x.messages.start)+' – '+date(x.messages.end);
+  }
+  function validCurrent(c){
+    if(!c||!day(c.start)||!day(c.end)||!Number.isInteger(c.elapsed)||c.elapsed<1||c.elapsed>7||Date.parse(c.end)-Date.parse(c.start)!==(c.elapsed-1)*86400000||new Date(c.start).getUTCDay()!==6||c.provisional!==true||c.method!=='cached_verified_census')return false;
+    if(![c.groups,c.comparable,c.expected_person_days,c.overall_person_days].every(count)||c.comparable>c.groups||c.overall_person_days>c.expected_person_days)return false;
+    return c.expected_person_days===0?c.comparable===0&&c.overall===null:c.comparable>0&&Number.isFinite(c.overall)&&Math.abs(c.overall-100*c.overall_person_days/c.expected_person_days)<=0.00501;
   }
   function valid(x){
     if(!x||x.version!==1||typeof x.updated!=='string'||!Number.isFinite(Date.parse(x.updated))||Date.parse(x.updated)>Date.now()+60000)return false;
-    const m=x.messages,r=x.report,w=x.weekly;
-    return m&&r&&count(m.count)&&day(m.start)&&day(m.end)&&m.start<=m.end&&day(r.start)&&day(r.end)&&Date.parse(r.end)-Date.parse(r.start)===6*86400000&&count(r.groups)&&count(r.companies)&&r.companies<=r.groups&&(!w||(w.start===r.start&&w.end===r.end&&w.groups===r.groups&&w.companies===r.companies&&count(w.comparable)&&w.comparable>0&&w.comparable<=w.groups&&Number.isFinite(w.direct)&&Number.isFinite(w.overall)&&w.direct>=0&&w.overall<=100&&w.direct<=w.overall));
+    const m=x.messages,r=x.report;
+    return m&&r&&count(m.count)&&day(m.start)&&day(m.end)&&m.start<=m.end&&day(r.start)&&day(r.end)&&Date.parse(r.end)-Date.parse(r.start)===6*86400000&&count(r.groups)&&count(r.companies)&&r.companies<=r.groups&&(!('current' in x)||validCurrent(x.current));
   }
   async function boot(){
     let config;try{config=await get(new URL('../data/live-metrics-config.json',self.src));}catch{return}
