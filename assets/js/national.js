@@ -113,12 +113,78 @@
   let latest=null,busy=false;
   async function get(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('response');return await r.json()}finally{clearTimeout(timer)}}
   const date=d=>{try{return new Intl.DateTimeFormat(lang==='fa'?'fa-IR-u-ca-persian':lang==='ar'?'ar':'en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'))}catch{return d}};
+
+  // Refresh the existing landing-page cards, without changing their layout.
+  const heroCards = lang==='fa'
+    ? [Array.from(document.querySelectorAll('.indicators .metrics-grid > a'))]
+    : [Array.from(document.querySelectorAll('.cockpit-metrics > a')),Array.from(document.querySelectorAll('.proof-strip .proof-grid > .proof'))];
+  const heroWords={
+    fa:{heading:'شاخص‌های عملیاتی ثبت‌شده',archive:'تاریخی · ۲۱ تا ۲۷ آذر ۱۴۰۵',fresh:'به‌روزرسانی خودکار',delayed:'آخرین داده ثبت‌شده؛ با تأخیر',offline:'قطع ارتباط؛ آخرین داده معتبر',history:'آمار تاریخی؛ اتصال آنلاین برقرار نشد',membership:'عضویت گروهی · تاریخی'},
+    en:{heading:'Recorded operational indicators',archive:'Historical · Dec 12–18, 2026',fresh:'Automatically updated',delayed:'Last recorded data · delayed',offline:'Connection unavailable · last valid data',history:'Historical figures · connection unavailable',membership:'Group memberships · historical'},
+    ar:{heading:'المؤشرات التشغيلية المسجلة',archive:'أرشيف · ١٢–١٨ ديسمبر ٢٠٢٦',fresh:'تحديث تلقائي',delayed:'آخر بيانات مسجلة · متأخرة',offline:'تعذّر الاتصال · آخر بيانات صالحة',history:'بيانات تاريخية · تعذّر الاتصال',membership:'عضويات المجموعات · أرشيف'}
+  }[lang];
+  function cardLabel(card){
+    return card?.querySelector('b')||Array.from(card?.children||[]).find(el=>el.tagName==='SPAN'&&!el.classList.contains('stat-icon')&&!el.classList.contains('metric-icon'));
+  }
+  function setCard(card,n,label,period){
+    if(!card)return;
+    let strong=card.querySelector('strong');
+    if(!strong)return;
+    // Detach any historical animation target so an old counter cannot overwrite live data.
+    if(strong.hasAttribute('data-count-target')){
+      const replacement=strong.cloneNode(true);
+      for(const attr of Array.from(replacement.attributes))if(attr.name.startsWith('data-count'))replacement.removeAttribute(attr.name);
+      strong.replaceWith(replacement);strong=replacement;
+    }
+    const value=fmt(n);
+    (strong.querySelector('.count-display')||strong).textContent=value;
+    if(strong.hasAttribute('aria-label'))strong.setAttribute('aria-label',value);
+    const title=cardLabel(card);if(title)title.textContent=label;
+    const small=card.querySelector('small');if(small)small.textContent=period;
+  }
+  function heroStatus(text){
+    if(lang==='fa'){
+      const h=document.querySelector('.indicators .metrics-heading p');if(h)h.textContent=text;
+    }else{
+      for(const h of document.querySelectorAll('.rail-activity .activity-header p,.proof-strip .proof-header p'))h.textContent=text;
+    }
+  }
+  function drawHero(x,failed,stale,stamp){
+    const msgPeriod=date(x.messages.start)+' – '+date(x.messages.end);
+    const rankPeriod=date(x.report.start)+' – '+date(x.report.end);
+    for(const cards of heroCards){
+      if(cards.length!==4)continue;
+      setCard(cards[0],x.messages.count,t[2],msgPeriod);
+      setCard(cards[1],x.report.groups,t[3],rankPeriod);
+      setCard(cards[2],x.report.companies,t[4],rankPeriod);
+      if(lang==='fa'){
+        if(x.weekly){
+          const strong=cards[3].querySelector('strong');
+          setCard(cards[3],x.weekly.direct,t[5]+' آبداران',rankPeriod);
+          const v=x.weekly.direct.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+'٪';
+          const target=cards[3].querySelector('strong');
+          (target.querySelector('.count-display')||target).textContent=v;target.setAttribute('aria-label',v);
+        }else{
+          const title=cardLabel(cards[3]);if(title)title.textContent='تداوم مستقیم آبداران (تاریخی)';
+          const small=cards[3].querySelector('small');if(small)small.textContent=heroWords.archive;
+        }
+      }else{
+        const title=cardLabel(cards[3]);if(title)title.textContent=heroWords.membership;
+      }
+    }
+    const time=new Date(stamp).toLocaleString(lang==='fa'?'fa-IR-u-ca-persian':lang,{timeZone:'Asia/Tehran',dateStyle:'medium',timeStyle:'short'});
+    heroStatus((failed?heroWords.offline:stale?heroWords.delayed:heroWords.fresh)+' · '+time);
+    const note=document.querySelector('.cockpit-note');
+    if(note)note.textContent=t[11]+': '+msgPeriod+' · '+t[10]+': '+rankPeriod+' · '+heroWords.membership;
+  }
+
   function draw(x,failed=false){
     const stamp=Date.parse(x.updated);
     const stale=Date.now()-stamp>15*60000||Date.now()-Date.parse(x.messages.end+'T23:59:59Z')>48*3600000;
     status.textContent=[t[7]+': '+new Date(stamp).toLocaleString(lang,{timeZone:'Asia/Tehran',timeZoneName:'short'}),stale?t[8]:'',failed?t[9]:''].filter(Boolean).join(' · ');
     list.hidden=false;[x.messages.count,x.report.groups,x.report.companies].forEach((n,i)=>cells[i].textContent=fmt(n));
     [x.weekly?.direct,x.weekly?.overall].forEach((n,i)=>cells[i+3].textContent=Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:2})+'%':'—');
+    drawHero(x,failed,stale,stamp);
     note.hidden=!!x.weekly;periods.textContent=t[10]+': '+date(x.report.start)+' – '+date(x.report.end)+' | '+t[11]+': '+date(x.messages.start)+' – '+date(x.messages.end);
   }
   function valid(x){
@@ -130,7 +196,7 @@
     let config;try{config=await get(new URL('../data/live-metrics-config.json',self.src));}catch{return}
     if(!config?.endpoint)return;
     let url;try{url=new URL(config.endpoint);if(url.protocol!=='https:'||url.pathname!=='/v1/metrics'||url.username||url.password||url.search||url.hash)return;}catch{return}
-    async function refresh(){if(busy||document.hidden)return;busy=true;try{const x=await get(url);if(!valid(x)||(latest&&Date.parse(x.updated)<Date.parse(latest.updated)))throw Error('invalid');latest=x;draw(x)}catch{if(latest)draw(latest,true);else status.textContent=t[9]}finally{busy=false}}
+    async function refresh(){if(busy||document.hidden)return;busy=true;try{const x=await get(url);if(!valid(x)||(latest&&Date.parse(x.updated)<Date.parse(latest.updated)))throw Error('invalid');latest=x;draw(x)}catch{if(latest)draw(latest,true);else {status.textContent=t[9];heroStatus(heroWords.history)}}finally{busy=false}}
     refresh();setInterval(refresh,Math.max(30,Math.min(300,Number(config.refreshSeconds)||60))*1000);document.addEventListener('visibilitychange',refresh);
   }
   boot();
