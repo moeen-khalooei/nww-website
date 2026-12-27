@@ -68,3 +68,5 @@
   #roadmap .faq-grid{grid-template-columns:1fr;padding-inline:14px}
   #roadmap .faq-item:nth-child(2){border-top:1px solid #dfedf3}
 }
+
+#platform .network-name{display:inline-block;margin-top:7px;color:#137d82;font-size:12px;font-weight:800;letter-spacing:.045em}
