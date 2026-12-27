@@ -150,7 +150,7 @@
     }
   }
   const nationalLabel=({fa:'تداوم عملکرد کشوری',ar:'استمرارية الأداء على المستوى الوطني',en:'National reporting continuity'})[lang];
-  const provisionalWord={fa:'برآورد جاری',ar:'تقدير حالي',en:'Provisional current week'}[lang];
+  const provisionalWord={fa:'برآورد جاری بر اساس آخرین فهرست ثبت‌شده',ar:'تقدير حالي',en:'Provisional current week'}[lang];
   const coverageWord={fa:'گروه قابل مقایسه از',ar:'مجموعة قابلة للمقارنة من',en:'comparable groups out of'}[lang];
   const rate=n=>Number.isFinite(n)?n.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+(lang==='en'?'%':'٪'):'—';
   function coverageText(c){return c?provisionalWord+' · '+date(c.start)+' – '+date(c.end)+' · '+fmt(c.comparable)+' '+coverageWord+' '+fmt(c.groups):t[12]}
@@ -239,7 +239,7 @@
     note.hidden=false;note.textContent=coverageText(x.current);periods.textContent=t[10]+': '+date(x.report.start)+' – '+date(x.report.end)+' | '+t[11]+': '+date(x.messages.start)+' – '+date(x.messages.end);
   }
   function validCurrent(c){
-    if(!c||!day(c.start)||!day(c.end)||!Number.isInteger(c.elapsed)||c.elapsed<1||c.elapsed>7||Date.parse(c.end)-Date.parse(c.start)!==(c.elapsed-1)*86400000||new Date(c.start).getUTCDay()!==6||c.provisional!==true||c.method!=='cached_verified_census')return false;
+    if(!c||!day(c.start)||!day(c.end)||!Number.isInteger(c.elapsed)||c.elapsed<1||c.elapsed>7||Date.parse(c.end)-Date.parse(c.start)!==(c.elapsed-1)*86400000||new Date(c.start).getUTCDay()!==6||c.provisional!==true||!['cached_verified_census','latest_active_roster'].includes(c.method))return false;
     if(![c.groups,c.comparable,c.expected_person_days,c.overall_person_days].every(count)||c.comparable>c.groups||c.overall_person_days>c.expected_person_days)return false;
     return c.expected_person_days===0?c.comparable===0&&c.overall===null:c.comparable>0&&Number.isFinite(c.overall)&&Math.abs(c.overall-100*c.overall_person_days/c.expected_person_days)<=0.00501;
   }
