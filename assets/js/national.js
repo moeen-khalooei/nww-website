@@ -149,6 +149,7 @@
       for(const h of document.querySelectorAll('.rail-activity .activity-header p,.proof-strip .proof-header p'))h.textContent=text;
     }
   }
+  const nationalLabel=({fa:'تداوم عملکرد کشوری',ar:'استمرارية الأداء على المستوى الوطني',en:'National reporting continuity'})[lang];
   const provisionalWord={fa:'برآورد جاری',ar:'تقدير حالي',en:'Provisional current week'}[lang];
   const coverageWord={fa:'گروه قابل مقایسه از',ar:'مجموعة قابلة للمقارنة من',en:'comparable groups out of'}[lang];
   const rate=n=>Number.isFinite(n)?n.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+(lang==='en'?'%':'٪'):'—';
@@ -162,15 +163,69 @@
       setCard(cards[1],x.report.groups,t[3],rankPeriod);
       setCard(cards[2],x.report.companies,t[4],rankPeriod);
       const c=x.current;
-      setCard(cards[3],c?.overall,t[6],coverageText(c));
+      setCard(cards[3],c?.overall,nationalLabel,coverageText(c));
       const target=cards[3].querySelector('strong');
       if(target){const value=rate(c?.overall);(target.querySelector('.count-display')||target).textContent=value;target.setAttribute('aria-label',value);}
 
     }
     const time=new Date(stamp).toLocaleString(lang==='fa'?'fa-IR-u-ca-persian':lang,{timeZone:'Asia/Tehran',dateStyle:'medium',timeStyle:'short'});
-    heroStatus((failed?heroWords.offline:stale?heroWords.delayed:heroWords.fresh)+' · '+time+(x.current?' · '+provisionalWord:''));
+    heroStatus((failed?heroWords.offline:stale?heroWords.delayed:heroWords.fresh)+' · '+time+(x.current?' · '+provisionalWord+' · '+fmt(x.current.comparable)+' '+coverageWord+' '+fmt(x.current.groups):''));
     const note=document.querySelector('.cockpit-note');
     if(note)note.textContent=t[11]+': '+msgPeriod+' · '+t[10]+': '+rankPeriod+(x.current?' · '+coverageText(x.current):'');
+  }
+
+
+  // Read-only live Kurdistan pilot, separate from fictional simulator data.
+  const kdText=({
+    fa:['پایش زنده آبفای کردستان','داده واقعی هفته جاری؛ برآورد موقت','تداوم عملکرد','گروه‌های قابل محاسبه','پیام انسانی','شهرستان','تداوم عملکرد','پیام‌ها','مخرج معتبر موجود نیست','داده منطقه‌ای معتبر در دسترس نیست','مرتب‌سازی','نام شهرستان','تداوم عملکرد','تعداد پیام','شاخص فقط گروه‌های قابل محاسبه را پوشش می‌دهد؛ خط تیره به معنی صفر نیست.'],
+    en:['Live Kurdistan utility monitoring','Actual current-week data; provisional','Reporting continuity','Comparable groups','Human messages','District','Reporting continuity','Messages','No verified denominator','Valid regional data unavailable','Sort by','District','Reporting continuity','Messages','The rate covers comparable groups only; a dash does not mean zero.'],
+    ar:['الرصد المباشر لشركة مياه كردستان','بيانات فعلية للأسبوع الحالي؛ تقدير مؤقت','استمرارية الأداء','المجموعات القابلة للمقارنة','رسائل المستخدمين','القضاء','استمرارية الأداء','الرسائل','لا يوجد مقام متحقق','البيانات الإقليمية الصالحة غير متاحة','الترتيب','القضاء','استمرارية الأداء','الرسائل','يشمل المؤشر المجموعات القابلة للمقارنة فقط؛ الشرطة لا تعني الصفر.']
+  })[lang];
+  const kdDash=document.querySelector('#demo .dash');
+  let kdView=null;
+  if(kdDash && kdText){
+    const panel=document.createElement('article');panel.className='panel national';panel.id='live-kurdistan';panel.style.marginBlock='1rem';
+    add(panel,'h3',kdText[0]);const state=add(panel,'p',kdText[9]);state.setAttribute('role','status');
+    const content=add(panel,'div','');content.hidden=true;
+    const metrics=add(content,'dl','');const vals=[2,3,4].map(i=>{const c=add(metrics,'div','');add(c,'dt',kdText[i]);return add(c,'dd','—')});
+    const label=add(content,'label',kdText[10]+' ');const sort=add(label,'select','');sort.className='select';
+    ['name','overall','messages'].forEach((v,i)=>{const o=add(sort,'option',kdText[11+i]);o.value=v});
+    const wrap=add(content,'div','');wrap.style.overflowX='auto';
+    const table=add(wrap,'table','');table.style.width='100%';
+    const header=add(add(table,'thead',''),'tr','');[5,6,7].forEach(i=>{const th=add(header,'th',kdText[i]);th.scope='col'});
+    const rows=add(table,'tbody','');add(content,'p',kdText[14]);
+    kdDash.before(panel);kdView={state,content,vals,sort,rows,latest:null};sort.addEventListener('change',()=>renderKD(kdView.latest));
+  }
+  function validKD(k,c){
+    const names=['بانه','بیجار','دهگلان','دیواندره','سروآباد','سقز','سنندج','قروه','مریوان','کامیاران'];
+    if(!k||!c||!validCurrent(k)||k.groups!==10||!count(k.messages)||!Array.isArray(k.districts)||k.districts.length!==10||!['start','end','elapsed','method','provisional'].every(key=>k[key]===c[key]))return false;
+    const seen=new Set();
+    for(const d of k.districts){
+      if(!d||!names.includes(d.name)||seen.has(d.name)||d.groups!==1||!count(d.comparable)||d.comparable>1||!count(d.expected_person_days)||!count(d.overall_person_days)||d.overall_person_days>d.expected_person_days||!(d.messages===null||count(d.messages)))return false;
+      if(d.expected_person_days===0 ? (d.comparable!==0||d.overall!==null) : (d.comparable!==1||!Number.isFinite(d.overall)||Math.abs(d.overall-100*d.overall_person_days/d.expected_person_days)>0.00501))return false;
+      seen.add(d.name);
+    }
+    return ['groups','comparable','expected_person_days','overall_person_days','messages'].every(key=>k[key]===k.districts.reduce((n,d)=>n+(d[key]??0),0));
+  }
+  function renderKD(k){
+    if(!kdView||!k)return;
+    kdView.latest=k;kdView.content.hidden=false;
+    [rate(k.overall),fmt(k.comparable)+' / '+fmt(k.groups),fmt(k.messages)].forEach((v,i)=>kdView.vals[i].textContent=v);
+    const key=kdView.sort.value;
+    const rows=[...k.districts].sort((a,b)=>key==='name'?a.name.localeCompare(b.name,'fa'):((b[key]??-1)-(a[key]??-1)));
+    kdView.rows.replaceChildren();
+    for(const d of rows){
+      const tr=add(kdView.rows,'tr','');add(tr,'td',d.name);const v=add(tr,'td',rate(d.overall));if(d.overall===null)v.title=kdText[8];add(tr,'td',fmt(d.messages));
+    }
+  }
+  function drawKD(x,failed,stale,stamp){
+    if(!kdView)return;
+    const k=x.regions?.kurdistan;
+    if(!validKD(k,x.current)){
+      kdView.state.textContent=kdText[9];kdView.content.hidden=true;kdView.latest=null;return;
+    }
+    kdView.state.textContent=[kdText[1],date(k.start)+' – '+date(k.end),t[7]+': '+new Date(stamp).toLocaleString(lang,{timeZone:'Asia/Tehran'}),failed?t[9]:'',stale?t[8]:''].filter(Boolean).join(' · ');
+    renderKD(k);
   }
 
   function draw(x,failed=false){
@@ -180,6 +235,7 @@
     list.hidden=false;[x.messages.count,x.report.groups,x.report.companies].forEach((n,i)=>cells[i].textContent=fmt(n));
     cells[3].textContent=rate(x.current?.overall);
     drawHero(x,failed,stale,stamp);
+    drawKD(x,failed,stale,stamp);
     note.hidden=false;note.textContent=coverageText(x.current);periods.textContent=t[10]+': '+date(x.report.start)+' – '+date(x.report.end)+' | '+t[11]+': '+date(x.messages.start)+' – '+date(x.messages.end);
   }
   function validCurrent(c){
