@@ -110,8 +110,45 @@
   const fmt=n=>Number.isFinite(n)?n.toLocaleString(lang):'—';
   const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
   const count=n=>Number.isSafeInteger(n)&&n>=0;
-  let latest=null,busy=false;
-  async function get(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('response');return await r.json()}finally{clearTimeout(timer)}}
+  let latest=null,busy=false,liveConnected=false,lastError='',snapshotSource='';
+  const storageKey='nww-public-metrics-v1';
+  async function get(url,timeout=15000){
+    const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);
+    try{
+      const response=await fetch(url,{signal:c.signal,mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      try{return await response.json()}catch{throw Error('JSON')}
+    }catch(e){if(e.name==='AbortError')throw Error('timeout');if(e instanceof TypeError)throw Error('network/CORS');throw e}
+    finally{clearTimeout(timer)}
+  }
+  const freshnessWords={
+    fa:{live:'اتصال فعال',cached:'آخرین داده معتبر؛ قطع ارتباط',saved:'آخرین نسخه ذخیره‌شده',delayed:'داده با تأخیر',stamp:'زمان ثبت داده‌ها',minute:'دقیقه پیش',hour:'ساعت پیش',day:'روز پیش',now:'کمتر از یک دقیقه پیش',unavailable:'داده آنلاین در دسترس نیست',clock:'اختلاف ساعت دستگاه',retry:'در حال تلاش مجدد',tz:'به وقت ایران'},
+    en:{live:'Connected',cached:'Last valid data; connection interrupted',saved:'Saved snapshot',delayed:'Data delayed',stamp:'Data published',minute:'min ago',hour:'hr ago',day:'days ago',now:'Less than a minute ago',unavailable:'Live data unavailable',clock:'Device clock mismatch',retry:'Retrying',tz:'Iran time'},
+    ar:{live:'متصل',cached:'آخر بيانات صالحة؛ تعذّر الاتصال',saved:'آخر نسخة محفوظة',delayed:'تأخر البيانات',stamp:'وقت نشر البيانات',minute:'دقيقة مضت',hour:'ساعة مضت',day:'يوم مضى',now:'قبل أقل من دقيقة',unavailable:'البيانات المباشرة غير متاحة',clock:'اختلاف ساعة الجهاز',retry:'إعادة المحاولة',tz:'بتوقيت إيران'}
+  }[lang];
+  function ageLabel(stamp){
+    const minutes=Math.floor((Date.now()-stamp)/60000),w=freshnessWords;
+    if(minutes< -2)return w.clock;
+    if(minutes<1)return w.now;
+    if(minutes<60)return fmt(minutes)+' '+w.minute;
+    if(minutes<1440)return fmt(Math.floor(minutes/60))+' '+w.hour;
+    return fmt(Math.floor(minutes/1440))+' '+w.day;
+  }
+  function connectionLabel(stamp){
+    const w=freshnessWords;
+    return [liveConnected?w.live:(snapshotSource==='api'||snapshotSource==='browser'?w.cached:w.saved),Date.now()-stamp>15*60000?w.delayed:'',lastError&&!liveConnected?lastError:''].filter(Boolean).join(' · ');
+  }
+  function stampLabel(stamp){
+    return freshnessWords.stamp+': '+new Date(stamp).toLocaleString(lang==='fa'?'fa-IR-u-ca-persian':lang,{timeZone:'Asia/Tehran',dateStyle:'medium',timeStyle:'short'})+' '+freshnessWords.tz+' ('+ageLabel(stamp)+')';
+  }
+  function updateFreshness(){
+    if(!latest)return;
+    const stamp=Date.parse(latest.updated);
+    const line=connectionLabel(stamp)+' · '+stampLabel(stamp);
+    heroStatus(line);
+    status.textContent=line;
+    if(kdView&&kdView.latest)kdView.state.textContent=kdText[1]+' · '+date(kdView.latest.start)+' – '+date(kdView.latest.end)+' · '+line;
+  }
   const date=d=>{try{return new Intl.DateTimeFormat(lang==='fa'?'fa-IR-u-ca-persian':lang==='ar'?'ar':'en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'))}catch{return d}};
 
   // Refresh the existing landing-page cards, without changing their layout.
@@ -168,8 +205,7 @@
       if(target){const value=rate(c?.overall);(target.querySelector('.count-display')||target).textContent=value;target.setAttribute('aria-label',value);}
 
     }
-    const time=new Date(stamp).toLocaleString(lang==='fa'?'fa-IR-u-ca-persian':lang,{timeZone:'Asia/Tehran',dateStyle:'medium',timeStyle:'short'});
-    heroStatus((failed?heroWords.offline:stale?heroWords.delayed:heroWords.fresh)+' · '+time+(x.current?' · '+provisionalWord+' · '+fmt(x.current.comparable)+' '+coverageWord+' '+fmt(x.current.groups):''));
+    updateFreshness();
     const note=document.querySelector('.cockpit-note');
     if(note)note.textContent=t[11]+': '+msgPeriod+' · '+t[10]+': '+rankPeriod+(x.current?' · '+coverageText(x.current):'');
   }
@@ -237,6 +273,7 @@
     drawHero(x,failed,stale,stamp);
     drawKD(x,failed,stale,stamp);
     note.hidden=false;note.textContent=coverageText(x.current);periods.textContent=t[10]+': '+date(x.report.start)+' – '+date(x.report.end)+' | '+t[11]+': '+date(x.messages.start)+' – '+date(x.messages.end);
+    updateFreshness();
   }
   function validCurrent(c){
     if(!c||!day(c.start)||!day(c.end)||!Number.isInteger(c.elapsed)||c.elapsed<1||c.elapsed>7||Date.parse(c.end)-Date.parse(c.start)!==(c.elapsed-1)*86400000||new Date(c.start).getUTCDay()!==6||c.provisional!==true||!['cached_verified_census','latest_active_roster'].includes(c.method))return false;
@@ -249,11 +286,41 @@
     return m&&r&&count(m.count)&&day(m.start)&&day(m.end)&&m.start<=m.end&&day(r.start)&&day(r.end)&&Date.parse(r.end)-Date.parse(r.start)===6*86400000&&count(r.groups)&&count(r.companies)&&r.companies<=r.groups&&(!('current' in x)||validCurrent(x.current));
   }
   async function boot(){
-    let config;try{config=await get(new URL('../data/live-metrics-config.json',self.src));}catch{return}
-    if(!config?.endpoint)return;
-    let url;try{url=new URL(config.endpoint);if(url.protocol!=='https:'||url.pathname!=='/v1/metrics'||url.username||url.password||url.search||url.hash)return;}catch{return}
-    async function refresh(){if(busy||document.hidden)return;busy=true;try{const x=await get(url);if(!valid(x)||(latest&&Date.parse(x.updated)<Date.parse(latest.updated)))throw Error('invalid');latest=x;draw(x)}catch{if(latest)draw(latest,true);else {status.textContent=t[9];heroStatus(heroWords.history)}}finally{busy=false}}
-    refresh();setInterval(refresh,Math.max(30,Math.min(300,Number(config.refreshSeconds)||60))*1000);document.addEventListener('visibilitychange',refresh);
+    const endpoint='https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics';
+    const fallbackUrl=new URL('../data/live-metrics-fallback.json',self.src);
+    let config={endpoint,refreshSeconds:60};
+    try{const c=await get(new URL('../data/live-metrics-config.json',self.src),5000);if(c?.endpoint===endpoint)config=c}catch{}
+    const url=new URL(config.endpoint);
+    function accept(x,source){
+      if(!valid(x))throw Error('schema/clock');
+      if(latest&&Date.parse(x.updated)<Date.parse(latest.updated))throw Error('older snapshot');
+      latest=x;snapshotSource=source;liveConnected=source==='api';
+      if(liveConnected){lastError='';try{localStorage.setItem(storageKey,JSON.stringify(x))}catch{}}
+      draw(x,!liveConnected);
+    }
+    try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&valid(saved))accept(saved,'browser')}catch{}
+    // A dated static snapshot prevents a return to the original archive on first load.
+    // It is never identified as live; newer API/browser data always takes precedence.
+    get(fallbackUrl,8000).then(x=>{if(valid(x)&&(!latest||Date.parse(x.updated)>Date.parse(latest.updated)))accept(x,'snapshot')}).catch(()=>{});
+    let failures=0,retryTimer=null;
+    async function refresh(){
+      if(busy||document.hidden)return;
+      busy=true;
+      try{
+        const x=await get(url);
+        accept(x,'api');failures=0;
+        if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null}
+      }catch(e){
+        liveConnected=false;lastError=String(e?.message||'network').slice(0,48);failures++;
+        console.warn('[NWW live metrics]',lastError);
+        if(latest)updateFreshness();else {const msg=freshnessWords.unavailable+' · '+lastError+' · '+freshnessWords.retry;status.textContent=msg;heroStatus(msg)}
+        if(retryTimer===null){retryTimer=setTimeout(()=>{retryTimer=null;refresh()},Math.min(60000,10000*failures))}
+      }finally{busy=false}
+    }
+    refresh();setInterval(refresh,Math.max(30,Math.min(300,Number(config.refreshSeconds)||60))*1000);
+    setInterval(updateFreshness,30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateFreshness();refresh()}});
+    window.addEventListener('online',refresh);
   }
   boot();
 })();
