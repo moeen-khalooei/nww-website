@@ -1,0 +1,4 @@
+{
+  "endpoint": "https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics",
+  "refreshSeconds": 60
+}

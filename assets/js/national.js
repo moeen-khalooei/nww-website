@@ -82,3 +82,56 @@
   addEventListener('hashchange',refresh);
   document.addEventListener('visibilitychange',refresh);
 })();
+
+
+/* Independent live aggregate panel; historical evidence and demo remain unchanged. */
+(() => {
+  'use strict';
+  const self=document.currentScript;
+  const section=document.querySelector('#evidence');
+  if(!self||!section)return;
+  const lang=(document.documentElement.lang||'en').split('-')[0];
+  const t=({
+    fa:['شاخص‌های آنلاین ثبت‌شده','اتصال زنده هنوز فعال نشده است.','پیام انسانی ذخیره‌شده','گروه در آخرین رتبه‌بندی ذخیره‌شده','شرکت دارای نام مشخص در رتبه‌بندی','تداوم مستقیم','تداوم کلی','آخرین انتشار','داده با تأخیر','ارتباط برقرار نشد','دوره رتبه‌بندی','دوره پیام‌ها','تداوم فقط از گزارش ملی تأییدشده منتشر می‌شود.','این اعداد ثبت فعالیت را نشان می‌دهند، نه تأیید سلامت آب.'],
+    ar:['المؤشرات المسجلة المباشرة','الاتصال المباشر غير مفعّل بعد.','رسائل المستخدمين المحفوظة','المجموعات في آخر تصنيف محفوظ','الشركات محددة الاسم في التصنيف','انتظام الإبلاغ المباشر','انتظام الإبلاغ الإجمالي','آخر نشر','تأخر البيانات','تعذّر الاتصال','فترة التصنيف','فترة الرسائل','لا ينشر الانتظام إلا من تقرير وطني معتمد.','تعكس الأرقام نشاط الإبلاغ ولا تثبت سلامة المياه.'],
+    en:['Online recorded indicators','Live connection is not configured yet.','Stored human messages','Groups in latest stored ranking','Named utilities in latest stored ranking','Direct continuity','Overall continuity','Last published','Delayed data','Connection unavailable','Ranking period','Message period','Continuity requires an approved national report.','These figures describe reporting activity, not certification of water safety.']
+  })[lang]||null;
+  if(!t)return;
+  const root=document.createElement('article');
+  root.className='panel national';root.style.marginBlock='1rem';root.id='live-national-metrics';
+  const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value||'';parent.append(el);return el};
+  const h=add(root,'h3',t[0]), status=add(root,'p',t[1]);status.setAttribute('role','status');
+  const list=add(root,'dl');const cells=t.slice(2,7).map(label=>{const cell=add(list,'div');add(cell,'dt',label);return add(cell,'dd','—')});
+  list.hidden=true;
+  const periods=add(root,'p',''),note=add(root,'p',t[12]);add(root,'p',t[13]);
+  const wrap=section.querySelector('.wrap.content')||section.querySelector('.wrap')||section;
+  const anchor=section.querySelector('.subheading')||section.querySelector('.evidence-grid');
+  if(anchor)anchor.before(root);else wrap.append(root);
+  const fmt=n=>n.toLocaleString(lang);
+  const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  let latest=null,busy=false;
+  async function get(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('response');return await r.json()}finally{clearTimeout(timer)}}
+  const date=d=>{try{return new Intl.DateTimeFormat(lang==='fa'?'fa-IR-u-ca-persian':lang==='ar'?'ar':'en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'))}catch{return d}};
+  function draw(x,failed=false){
+    const stamp=Date.parse(x.updated);
+    const stale=Date.now()-stamp>15*60000||Date.now()-Date.parse(x.messages.end+'T23:59:59Z')>48*3600000;
+    status.textContent=[t[7]+': '+new Date(stamp).toLocaleString(lang,{timeZone:'Asia/Tehran',timeZoneName:'short'}),stale?t[8]:'',failed?t[9]:''].filter(Boolean).join(' · ');
+    list.hidden=false;[x.messages.count,x.report.groups,x.report.companies].forEach((n,i)=>cells[i].textContent=fmt(n));
+    [x.weekly?.direct,x.weekly?.overall].forEach((n,i)=>cells[i+3].textContent=Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:2})+'%':'—');
+    note.hidden=!!x.weekly;periods.textContent=t[10]+': '+date(x.report.start)+' – '+date(x.report.end)+' | '+t[11]+': '+date(x.messages.start)+' – '+date(x.messages.end);
+  }
+  function valid(x){
+    if(!x||x.version!==1||typeof x.updated!=='string'||!Number.isFinite(Date.parse(x.updated))||Date.parse(x.updated)>Date.now()+60000)return false;
+    const m=x.messages,r=x.report,w=x.weekly;
+    return m&&r&&count(m.count)&&day(m.start)&&day(m.end)&&m.start<=m.end&&day(r.start)&&day(r.end)&&Date.parse(r.end)-Date.parse(r.start)===6*86400000&&count(r.groups)&&count(r.companies)&&r.companies<=r.groups&&(!w||(w.start===r.start&&w.end===r.end&&w.groups===r.groups&&w.companies===r.companies&&count(w.comparable)&&w.comparable>0&&w.comparable<=w.groups&&Number.isFinite(w.direct)&&Number.isFinite(w.overall)&&w.direct>=0&&w.overall<=100&&w.direct<=w.overall));
+  }
+  async function boot(){
+    let config;try{config=await get(new URL('../data/live-metrics-config.json',self.src));}catch{return}
+    if(!config?.endpoint)return;
+    let url;try{url=new URL(config.endpoint);if(url.protocol!=='https:'||url.pathname!=='/v1/metrics'||url.username||url.password||url.search||url.hash)return;}catch{return}
+    async function refresh(){if(busy||document.hidden)return;busy=true;try{const x=await get(url);if(!valid(x)||(latest&&Date.parse(x.updated)<Date.parse(latest.updated)))throw Error('invalid');latest=x;draw(x)}catch{if(latest)draw(latest,true);else status.textContent=t[9]}finally{busy=false}}
+    refresh();setInterval(refresh,Math.max(30,Math.min(300,Number(config.refreshSeconds)||60))*1000);document.addEventListener('visibilitychange',refresh);
+  }
+  boot();
+})();
