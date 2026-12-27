@@ -159,14 +159,15 @@
       setCard(cards[2],x.report.companies,t[4],rankPeriod);
       if(lang==='fa'){
         if(x.weekly){
-          const strong=cards[3].querySelector('strong');
           setCard(cards[3],x.weekly.direct,t[5]+' آبداران',rankPeriod);
           const v=x.weekly.direct.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+'٪';
           const target=cards[3].querySelector('strong');
           (target.querySelector('.count-display')||target).textContent=v;target.setAttribute('aria-label',v);
         }else{
-          const title=cardLabel(cards[3]);if(title)title.textContent='تداوم مستقیم آبداران (تاریخی)';
-          const small=cards[3].querySelector('small');if(small)small.textContent=heroWords.archive;
+          setCard(cards[3],66.22,'تداوم مستقیم آبداران (تاریخی)',heroWords.archive);
+          const target=cards[3].querySelector('strong');
+          const value=(66.22).toLocaleString('fa',{minimumFractionDigits:2,maximumFractionDigits:2})+'٪';
+          (target.querySelector('.count-display')||target).textContent=value;target.setAttribute('aria-label',value);
         }
       }else{
         const title=cardLabel(cards[3]);if(title)title.textContent=heroWords.membership;
