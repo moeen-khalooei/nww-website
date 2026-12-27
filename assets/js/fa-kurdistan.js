@@ -197,9 +197,9 @@
     set('out-title','خروجی هفتگی '+u.name);
     set('readings',number(u.readings));
     set('joint',number(u.joint));
-    set('growth',Math.abs(gain(u))<0.005 ? 'مشارکت هفتگی بدون تغییر' : change(gain(u))+' در مشارکت هفتگی');
+    set('growth',Math.abs(gain(u))<0.005 ? 'بدون تغییر در عضویت‌های دارای فعالیت' : change(gain(u))+' در عضویت‌های دارای فعالیت');
     get('growth').dataset.sign = Math.sign(gain(u));
-    set('prior','هفتهٔ قبل با همین فهرست اعضا، مشارکت '+pct(ratio(before.participants,u.eligible))+' بود.');
+    set('prior','هفتهٔ قبل با همین فهرست اعضا، نسبت عضویت‌های دارای فعالیت '+pct(ratio(before.participants,u.eligible))+' بود.');
   }
 
   function showDay(index) {
