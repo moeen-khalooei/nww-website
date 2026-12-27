@@ -1,0 +1,70 @@
+/* Persian service strategy: current operations, field evidence and the development path. */
+#platform .platform-intro{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.65fr);align-items:center;gap:22px;
+  margin:0 0 26px;padding:clamp(18px,2.2vw,30px);border:1px solid #cfe6ee;border-radius:22px;
+  background:linear-gradient(115deg,#f0fbff 0%,#f5fffb 100%);
+}
+#platform .platform-intro h3{margin:0 0 8px;color:#16465a;font-size:clamp(19px,1.6vw,24px)}
+#platform .platform-intro p{margin:0;max-width:75ch;font-size:15px}
+#platform .platform-promise{display:grid;gap:9px;padding:15px 17px;border:1px solid #d5e9e7;border-radius:16px;background:#ffffffc9}
+#platform .platform-promise strong{color:#08777b;font-size:14px}
+#platform .platform-promise span{color:#476675;font-size:13px;line-height:1.8}
+#platform .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 30px}
+#platform .service-card{
+  position:relative;display:flex;flex-direction:column;min-width:0;gap:8px;padding:20px;
+  overflow:hidden;border:1px solid #dce9eb;border-radius:18px;background:#fff;
+  box-shadow:0 6px 20px #16485b0a,0 1px 3px #16485b0a;
+}
+#platform .service-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:#168a80}
+#platform .service-card[data-state="partial"]::before{background:#b7791f}
+#platform .service-card[data-state="planned"]::before{background:#71869a}
+#platform .service-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}
+#platform .service-card .view-icon{width:43px;height:43px}
+#platform .service-state{display:inline-flex;align-items:center;max-width:70%;padding:4px 9px;border-radius:20px;background:#e8f8ef;color:#12633d;font-size:11px;font-weight:850;line-height:1.6}
+#platform .service-card[data-state="partial"] .service-state{background:#fff4df;color:#86500b}
+#platform .service-card[data-state="planned"] .service-state{background:#eef2f5;color:#526575}
+#platform .service-card>small{color:#167a80;font-size:12px;font-weight:800}
+#platform .service-card h3{margin:0;color:#173f52;font-size:18px;line-height:1.65}
+#platform .service-card p{margin:0;color:#4a6572;font-size:13.5px;line-height:1.95}
+#platform .service-card .service-foot{margin-top:auto;padding-top:8px;border-top:1px solid #edf1f2;color:#647b84;font-size:12px;line-height:1.8}
+#platform .evidence-examples{margin-top:12px}
+#platform .evidence-examples article{padding:18px 20px}
+#platform .evidence-examples article+article{border-inline-start:1px solid #c4e8ec}
+#platform .evidence-examples h3{font-size:17px}
+#platform .evidence-examples p{font-size:13.5px}
+#platform .scope-note{margin-top:22px}
+#journey .cycle-scope{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:16px 19px;border:1px solid #e7d7ad;border-radius:16px;background:#fff9eb}
+#journey .cycle-scope strong{display:block;margin-bottom:3px;color:#805414;font-size:14px}
+#journey .cycle-scope p{margin:0;color:#68563a;font-size:13px;line-height:1.9}
+#journey .workflow-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+#journey .workflow-list li{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid #e1ebed;border-radius:13px;background:#ffffffdc}
+#journey .workflow-list b{flex:none;color:#087a80;font-size:13px}
+#journey .workflow-list span{color:#405d69;font-size:13px;line-height:1.7}
+#roadmap .phases{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#roadmap .phases li{height:100%}
+#roadmap .phases li:nth-child(3n+1)::before{display:none}
+#roadmap .phases li span.phase-state{font-size:11px;line-height:1.7;padding:4px 10px}
+#roadmap .phases h3{font-size:18px}
+#roadmap .phases p{font-size:13.5px}
+#roadmap .roadmap-intro{margin:0 0 20px;padding:15px 18px;border:1px solid #d4e8e8;border-radius:15px;background:#f2fbfa;color:#315967;font-size:14px;line-height:1.9}
+#roadmap .faq-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding:8px 22px}
+#roadmap .faq-item{min-width:0}
+#roadmap .faq-item:nth-child(2){border-top:0}
+@media(max-width:1050px){
+  #platform .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #roadmap .phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #roadmap .phases li:nth-child(3n+1)::before{display:block}
+  #roadmap .phases li:nth-child(2n+1)::before{display:none}
+}
+@media(max-width:760px){
+  #platform .platform-intro{grid-template-columns:1fr;gap:13px;padding:17px}
+  #platform .service-grid{grid-template-columns:1fr;gap:12px}
+  #platform .service-card{padding:17px}
+  #platform .evidence-examples{grid-template-columns:1fr}
+  #platform .evidence-examples article+article{border-inline-start:0;border-top:1px solid #c4e8ec}
+  #journey .cycle-scope{padding:13px;gap:9px}
+  #roadmap .phases{grid-template-columns:1fr}
+  #roadmap .phases li::before{display:none!important}
+  #roadmap .faq-grid{grid-template-columns:1fr;padding-inline:14px}
+  #roadmap .faq-item:nth-child(2){border-top:1px solid #dfedf3}
+}
