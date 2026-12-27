@@ -92,9 +92,9 @@
   if(!self||!section)return;
   const lang=(document.documentElement.lang||'en').split('-')[0];
   const t=({
-    fa:['شاخص‌های آنلاین ثبت‌شده','اتصال زنده هنوز فعال نشده است.','پیام انسانی ذخیره‌شده','گروه در آخرین گزارش ملی','شرکت مشخص در آخرین گزارش ملی','تداوم مستقیم','تداوم کلی','آخرین انتشار','داده با تأخیر','ارتباط برقرار نشد','دوره گزارش ملی','دوره پیام‌ها','تداوم فقط از گزارش ملی تأییدشده منتشر می‌شود.','این اعداد ثبت فعالیت را نشان می‌دهند، نه تأیید سلامت آب.'],
-    ar:['المؤشرات المسجلة المباشرة','الاتصال المباشر غير مفعّل بعد.','رسائل المستخدمين المحفوظة','المجموعات في آخر تقرير وطني','الشركات المحددة في آخر تقرير وطني','انتظام الإبلاغ المباشر','انتظام الإبلاغ الإجمالي','آخر نشر','تأخر البيانات','تعذّر الاتصال','فترة التقرير الوطني','فترة الرسائل','لا ينشر الانتظام إلا من تقرير وطني معتمد.','تعكس الأرقام نشاط الإبلاغ ولا تثبت سلامة المياه.'],
-    en:['Online recorded indicators','Live connection is not configured yet.','Stored human messages','Groups in latest national report','Identified utilities in latest national report','Direct continuity','Overall continuity','Last published','Delayed data','Connection unavailable','National report period','Message period','Continuity requires an approved national report.','These figures describe reporting activity, not certification of water safety.']
+    fa:['شاخص‌های آنلاین ثبت‌شده','اتصال زنده هنوز فعال نشده است.','پیام انسانی ذخیره‌شده','گروه در آخرین رتبه‌بندی ذخیره‌شده','شرکت دارای نام مشخص در رتبه‌بندی','تداوم مستقیم','تداوم کلی','آخرین انتشار','داده با تأخیر','ارتباط برقرار نشد','دوره رتبه‌بندی','دوره پیام‌ها','تداوم فقط از گزارش ملی تأییدشده منتشر می‌شود.','این اعداد ثبت فعالیت را نشان می‌دهند، نه تأیید سلامت آب.'],
+    ar:['المؤشرات المسجلة المباشرة','الاتصال المباشر غير مفعّل بعد.','رسائل المستخدمين المحفوظة','المجموعات في آخر تصنيف محفوظ','الشركات محددة الاسم في التصنيف','انتظام الإبلاغ المباشر','انتظام الإبلاغ الإجمالي','آخر نشر','تأخر البيانات','تعذّر الاتصال','فترة التصنيف','فترة الرسائل','لا ينشر الانتظام إلا من تقرير وطني معتمد.','تعكس الأرقام نشاط الإبلاغ ولا تثبت سلامة المياه.'],
+    en:['Online recorded indicators','Live connection is not configured yet.','Stored human messages','Groups in latest stored ranking','Named utilities in latest stored ranking','Direct continuity','Overall continuity','Last published','Delayed data','Connection unavailable','Ranking period','Message period','Continuity requires an approved national report.','These figures describe reporting activity, not certification of water safety.']
   })[lang]||null;
   if(!t)return;
   const root=document.createElement('article');
@@ -105,7 +105,8 @@
   list.hidden=true;
   const periods=add(root,'p',''),note=add(root,'p',t[12]);add(root,'p',t[13]);
   const wrap=section.querySelector('.wrap.content')||section.querySelector('.wrap')||section;
-  wrap.append(root);
+  const anchor=section.querySelector('.subheading')||section.querySelector('.evidence-grid');
+  if(anchor)anchor.before(root);else wrap.append(root);
   const fmt=n=>n.toLocaleString(lang);
   const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
   const count=n=>Number.isSafeInteger(n)&&n>=0;
@@ -129,7 +130,7 @@
     let config;try{config=await get(new URL('../data/live-metrics-config.json',self.src));}catch{return}
     if(!config?.endpoint)return;
     let url;try{url=new URL(config.endpoint);if(url.protocol!=='https:'||url.pathname!=='/v1/metrics'||url.username||url.password||url.search||url.hash)return;}catch{return}
-    async function refresh(){if(busy||document.hidden)return;busy=true;try{const x=await get(url);if(!valid(x)||(latest&&Date.parse(x.updated)<Date.parse(latest.updated)))throw Error('invalid');latest=x;draw(x)}catch{if(latest)draw(latest,true);else status.textContent=t[9]+' · '+t[1]}finally{busy=false}}
+    async function refresh(){if(busy||document.hidden)return;busy=true;try{const x=await get(url);if(!valid(x)||(latest&&Date.parse(x.updated)<Date.parse(latest.updated)))throw Error('invalid');latest=x;draw(x)}catch{if(latest)draw(latest,true);else status.textContent=t[9]}finally{busy=false}}
     refresh();setInterval(refresh,Math.max(30,Math.min(300,Number(config.refreshSeconds)||60))*1000);document.addEventListener('visibilitychange',refresh);
   }
   boot();
