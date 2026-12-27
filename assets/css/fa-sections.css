@@ -488,135 +488,37 @@
   #journey .move-step button { flex:1 }
 }
 
-/* Sample reporting dashboard and independent national archive */
-#demo .dash { display:grid; gap:var(--gap); grid-template-columns:minmax(0,1fr) }
-#demo .dash-top, #demo .dash-top h3, #demo .filters, #demo .filters label {
-  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+/* Field examples and the source-dated national panel. */
+#platform-title { max-width:20em; line-height:1.38; text-wrap:balance }
+.network-name { display:inline-block; font-size:15px; color:#086b78; margin-bottom:6px }
+#platform .scope-note { align-items:flex-start }
+#platform .scope-note h3 { font-size:18px }
+.section .case-origin { font-size:14px; margin-top:12px }
+.future-notes { margin-bottom:var(--gap) }
+.future-notes .sources { margin-top:0 }
+.future-notes .sources p { padding-bottom:15px }
+#live-national-metrics { margin-top:0!important }
+#live-national-metrics dl { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:16px 0 }
+#live-national-metrics dl div { padding:16px; background:#ecfbfb; border-radius:16px; color:#00636c }
+#live-national-metrics dl div:nth-child(2) { background:#eefaf3; color:#00684c }
+#live-national-metrics dl div:nth-child(3) { background:#f0f8ff; color:#075c9c }
+#live-national-metrics dl div:nth-child(4) { background:#f9f4ff; color:#69378e }
+#live-national-metrics dt { font-weight:810; font-size:15px }
+#live-national-metrics dd { font-size:clamp(24px,2.15vw,34px); font-weight:900 }
+#live-national-metrics small { display:block; font-size:14px; font-weight:600; color:var(--muted) }
+#live-national-metrics p { font-size:14px }
+#live-national-metrics p:has(a) { margin-bottom:8px }
+@media (max-width:990px) {
+  #live-national-metrics dl { grid-template-columns:repeat(2,1fr) }
 }
-#demo .dash-top { justify-content:space-between }
-#demo .dash-top small {
-  padding:4px 12px; color:#00665b; background:#dcf8f1; border-radius:16px;
-  font-size:13px; font-weight:750;
+@media (max-width:600px) {
+  #live-national-metrics dl { gap:9px }
+  #live-national-metrics dl div { padding:9px }
+  #live-national-metrics dd { font-size:21px }
+  #live-national-metrics dt { font-size:13px }
+  #live-national-metrics small { font-size:12px }
+  .network-name { font-size:13px }
 }
-#demo .filters { gap:24px }
-#demo .filters label { gap:8px; color:var(--muted); font-size:14px; font-weight:650 }
-#demo .filters select {
-  min-height:44px; min-width:116px; border-radius:12px; padding:7px 12px;
-  color:var(--deep); border:1px solid #98cbd8; background:white;
-  font:inherit; font-size:16px; font-weight:740; cursor:pointer;
-}
-#demo .filters select:hover { border-color:var(--teal) }
-#demo .filters select:focus-visible { outline:3px solid #137bad; outline-offset:2px }
-#demo .metrics { display:grid; gap:14px; grid-template-columns:repeat(4,minmax(0,1fr)) }
-#demo .metric {
-  --accent:#006a77; --tint:#c2f1f8; --pale:#ebfbff;
-  display:flex; align-items:center; justify-content:space-between; gap:8px;
-  padding:clamp(14px,1.35vw,22px); border-radius:19px; border:1px solid var(--tint);
-  background:linear-gradient(140deg,#fff,var(--pale)); box-shadow:var(--shadow);
-}
-#demo .metric:nth-child(2) { --accent:#00674a; --tint:#b6ecda; --pale:#ecfbf5 }
-#demo .metric:nth-child(3) { --accent:#954300; --tint:#ffdbaf; --pale:#fff6ea }
-#demo .metric:nth-child(4) { --accent:#1755a0; --tint:#bfddff; --pale:#eef6ff }
-#demo .metric .view-icon {
-  order:1; flex:none; width:48px; height:48px; color:var(--accent); background:var(--tint);
-}
-#demo .metric small { display:block; font-size:14px; color:var(--ink); font-weight:700 }
-#demo .metric strong {
-  color:var(--accent); display:block; text-align:right; font-variant-numeric:tabular-nums;
-  font-size:clamp(26px,2.4vw,36px); font-weight:900; line-height:1.4;
-}
-#demo .dash-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
-#demo .dash-grid .panel { min-width:0; padding:clamp(16px,1.6vw,26px) }
-#demo .chart-panel { display:flex; flex-direction:column }
-#demo #chart-explanation { color:var(--muted); font-size:14px; margin-block-start:3px }
-#demo .chart {
-  display:grid; grid-template-columns:auto 1fr; gap:10px; flex:1; min-height:184px;
-  margin:35px 0 32px; font-variant-numeric:tabular-nums; container-type:inline-size;
-}
-#demo .axis {
-  display:flex; flex-direction:column; justify-content:space-between; font-size:12px;
-  line-height:1; margin-block:-6px; direction:ltr; text-align:left; color:var(--muted);
-}
-#demo .plot {
-  display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
-  border-block-end:1px solid #b7dae3;
-  background:linear-gradient(var(--line) 1px,transparent 1px) top/100% 25%;
-}
-#demo .barcell { position:relative; display:flex; align-items:end; justify-content:center }
-#demo .bar {
-  width:min(70%,48px); height:var(--level); border-radius:8px 8px 0 0;
-  background:linear-gradient(#60d5d2,#008894);
-}
-#demo .barcell:last-child .bar { background:linear-gradient(#47b8f0,#1166bb) }
-#demo .barval, #demo .day {
-  position:absolute; white-space:nowrap; font-size:clamp(11px,3.2cqi,14px);
-  font-weight:750; color:var(--ink);
-}
-#demo .barval { bottom:calc(var(--level) + 4px); direction:ltr; background:white; line-height:1.4 }
-#demo .day { top:calc(100% + 7px); font-weight:600; color:var(--muted) }
-#demo .barcell:last-child :is(.day,.barval) { color:#095b9f; font-weight:830 }
-@container (max-width:340px) {
-  #demo .axis { display:none }
-  #demo .plot { grid-column:1/-1 }
-}
-#demo table {
-  width:100%; border-spacing:0; margin-top:12px; text-align:center; color:var(--ink);
-  font-size:14px; font-variant-numeric:tabular-nums;
-}
-#demo th, #demo td { padding:9px 4px; line-height:1.55; text-align:center }
-#demo thead th { background:#eaf7fb; color:var(--deep); font-weight:800; white-space:nowrap }
-#demo thead th:first-child { border-radius:0 10px 10px 0 }
-#demo thead th:last-child { border-radius:10px 0 0 10px }
-#demo tbody tr + tr > * { border-block-start:1px solid #e4eff3 }
-#demo tbody tr:hover { background:#f5fbfd }
-#demo tbody [dir=ltr] { white-space:nowrap; font-weight:700; unicode-bidi:isolate }
-#demo .profile {
-  display:inline-block; padding:2px 10px; border-radius:9px; font-size:13px;
-  font-weight:700; color:#006448; background:#e1f7ed;
-}
-#demo .profile.partial { color:#874400; background:#fff0d5 }
-#demo .profile.missing { color:#883c34; background:#ffebe8 }
-#demo .national { background:#eff8fb; color:var(--deep); border:1px solid var(--line); border-radius:20px; padding:clamp(16px,2vw,30px); margin:0 }
-#demo .national h3 { color:var(--deep); font-size:21px; margin:0 }
-#demo .national .status { color:var(--teal); font-size:14px; font-weight:700 }
-#demo .national .status[data-warning] { color:#894200 }
-#demo .national dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:16px 0 }
-#demo .national dl div { display:flex; flex-direction:column; justify-content:space-between; padding-top:12px; border-top:1px solid #bfdfe8 }
-#demo .national dt, #demo .national p { color:var(--muted); font-size:14px; margin:0 }
-#demo .national dd {
-  direction:ltr; text-align:right; font-size:clamp(21px,1.8vw,28px); font-weight:850;
-  color:var(--deep); margin:0;
-}
-#demo .national a {
-  color:var(--teal); font-size:15px; font-weight:750; text-decoration:underline;
-  text-underline-offset:4px; display:inline-flex; min-height:44px; align-items:center;
-}
-@media (max-width:1000px) {
-  #demo .dash-grid { grid-template-columns:minmax(0,1fr) }
-  #demo .metrics, #demo .national dl { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  #demo .chart { min-height:205px }
-}
-@media (max-width:650px) {
-  #demo .filters { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
-  #demo .filters label { display:grid; gap:4px }
-  #demo .filters select { width:100%; min-width:0 }
-  #demo .metrics { gap:10px }
-  #demo .metric { display:grid; grid-template-columns:1fr; align-content:start; padding:12px; gap:3px; border-radius:15px }
-  #demo .metric .view-icon { order:0; width:32px; height:32px; font-size:13px }
-  #demo .metric small { font-size:13px }
-  #demo .chart { min-height:165px; gap:6px }
-  #demo .axis { font-size:11px }
-  #demo .table-panel.panel { padding:14px 9px }
-  #demo .table-panel h3 { padding-inline:6px }
-  #demo table { font-size:13px }
-  #demo th, #demo td { padding:9px 2px }
-  #demo .profile { padding:3px 6px; font-size:12px }
-  #demo .national dt { font-size:13px }
-}
-@media (max-width:375px) {
-  #demo .metric { padding:10px }
-  #demo .metric small { min-height:3.2em; line-height:1.6 }
-  #demo .metric small, #demo table { font-size:12px }
-  #demo .profile { padding-inline:4px }
-  #demo .barval { font-size:10px }
+@media (max-width:365px) {
+  #live-national-metrics dl { grid-template-columns:1fr }
 }

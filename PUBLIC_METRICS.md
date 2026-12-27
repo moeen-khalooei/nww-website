@@ -1,39 +1,56 @@
-# Public weekly summary
+# Public reporting metrics
 
-The site displays the archived December 12–18, 2026 national report until an approved public endpoint is configured. The separate simulator always uses fictional data.
+The site reads aggregate reporting activity from the [public metrics service](https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics). The Persian home page and national evidence view share the same publication as the Kurdistan dashboard. The dashboard uses only the ten approved Kurdistan districts. National totals never substitute for regional values.
 
-## Connecting an aggregate service
+A message, a recorded membership-day or a number extracted from a message cannot establish drinking-water quality. Evaluation requires the applicable field and laboratory checks.
 
-Add a meta element named `nww-public-weekly` with the absolute HTTPS endpoint as its content to the head of each localized entry page and the root page. The endpoint must allow the website origin via CORS. Requests omit credentials, bypass caches and reject redirects. Do not include credentials in the URL. Never expose a bot token, chat data or operational database to this site.
+## Publication and recovery
 
-Serve only these fields as a JSON object. This is a synthetic example.
+The operational publisher runs outside this site. Its five-minute schedule depends on the Windows user session and authorized Cloudflare access. It publishes a validated summary to Cloudflare KV. Keep credentials, the database, spreadsheets, message text, account and chat identifiers, and all other private data out of the public endpoint and repository.
+
+The browser uses `assets/data/live-metrics-config.json` and a fixed HTTPS endpoint. Requests omit credentials, bypass caches and reject redirects. The service permits the GitHub Pages origin through CORS. A local preview can therefore display saved data even when the public site is connected.
+
+The client polls once per minute while the page is visible. It retries failures with a bounded delay, resumes on visibility or connectivity changes and rechecks data age every 30 seconds. The publisher timestamp is displayed in Tehran time. The interface distinguishes three sources.
+
+- A successful API response can still be delayed. The client flags publications older than 15 minutes or whose current reporting window ends before today in Tehran.
+- Browser storage retains only allowed fields from a validated summary when storage is available.
+- `assets/data/live-metrics-fallback.json` is a dated, approved fallback. It is never identified as a live connection.
+
+A response with an earlier publication time cannot replace newer data. If a new national summary lacks a valid regional breakdown, the Persian dashboard retains the last valid regional values for the session with their original time and a warning. Without a regional summary the current view stays unavailable.
+
+## Feed version 1
+
+| Field | Meaning |
+| --- | --- |
+| `updated` | UTC publication timestamp. |
+| `messages` | Cumulative non-bot message count and its own inclusive start and end dates. |
+| `report` | Most recent stored weekly ranking, covering seven days. Groups count ranking rows. Companies count distinct identified utility labels. |
+| `current` | Provisional national reporting continuity from Saturday through the latest reporting day in Tehran, including the incomplete day. |
+| `regions.kurdistan` | The same period and estimation method, plus the regional message count and ten district rows. |
+
+The provisional window includes `start`, `end`, `elapsed`, `method`, `provisional`, `groups`, `comparable`, `expected_person_days`, `overall_person_days` and `overall`. The two accepted methods are `cached_verified_census` and `latest_active_roster`. The latter uses the latest recorded active human memberships excluding active administrators for each elapsed day. Roster changes can revise earlier values in the open week.
+
+Reporting continuity (تداوم عملکرد) is 100 times credited membership-days divided by expected membership-days for comparable groups. Direct activity and valid delegated credits count once for each eligible group membership on each calendar day. A membership is specific to a group, so totals can include the same person in different groups. A group without a usable denominator has an unavailable rate (`null`). Aggregate rates use the summed counts.
+
+Each district row carries its approved name, group and comparable counts, expected and credited membership-days, overall percentage and message count. The client checks the ten names for uniqueness, validates each rate and reconciles totals before displaying the regional view.
+
+The Persian dashboard listens for `nww:kurdistan` on `window` before the shared script loads. Its detail contains only `region`, `updated`, `connected`, `stale`, `error` and `source`. A `nww:refresh` event requests a refresh through the same client. No additional API route is required.
+
+## Dated Kurdistan comparison
+
+`assets/data/kurdistan.json` contains a separately reviewed, closed-week report for 19–25 December 2026 and a 12–18 December comparison reconstructed from the operational archive. Both weeks use the same eligible membership list dated 26 December. The comparison therefore isolates changes for that roster and does not reconstruct membership changes over time.
+
+- Weekly participation is the share of eligible memberships with at least one credited day in the week. This figure cannot be inferred from the current feed's summed membership-days.
+- Full-week activity counts memberships with a credit on all seven days. Daily totals give credits by day. The 18:00 and 21:00 views are reconstructed from timestamps in Tehran time.
+- Message counts cover human messages in each group. Numeric readings and joint monitoring entries come from the closed-week report.
+- The current week's aggregate feed cannot refresh these two historical series. To replace them, reconcile a fresh closed-week report with the private archive and publish only its approved aggregate fields.
+
+## Existing weekly report integration
+
+The separate weekly report panel in the other language versions defaults to the dated 12–18 December 2026 national archive. Its optional `nww-public-weekly` meta setting accepts an approved HTTPS URL with CORS and this exact JSON schema. The following values are illustrative.
 
 ```json
 {"version":1,"start":"2026-12-12","end":"2026-12-18","updated":"2026-12-18T16:30:00Z","partial":false,"continuity":75.5,"comparable":40,"groups":42,"messages":6000,"readings":3200}
 ```
 
-Use seven consecutive calendar dates for the reporting window and an ISO UTC publication time. Compute continuity on the server as 100 times the number of eligible membership-days with a valid direct or delegated report divided by all eligible membership-days in comparable groups. Count each membership-day once. Exclude groups without a verified denominator. If there is no denominator, return an unavailable response. Messages count non-bot messages. Readings count extracted numeric chlorine entries. Mark incomplete source coverage with partial. Suppress data that lacks approval before it leaves the operational environment.
-
-The dashboard polls every 30 seconds while visible. After 90 seconds it labels the snapshot delayed. On timeout, invalid fields, a regressing timestamp or service failure, the site identifies the archived figures and restores their source link. The simulator never populates the national report.
-
-## National live aggregate bridge (v1)
-
-The independent evidence panel reads `assets/data/live-metrics-config.json` and polls the approved public endpoint every 60 seconds while visible. The operational Windows publisher is scheduled every five minutes; this schedule depends on the Windows user session and valid Cloudflare authorization. No credentials are required by the site.
-
-The endpoint returns a national aggregate only: `version`, `updated` (UTC publication time), `messages` (`count`, `start`, `end`), and `report` (`start`, `end`, `groups`, `companies`). Message counts are stored non-bot messages. Group counts refer to rows of the latest stored weekly ranking, not verified comparable groups. Company counts refer to distinct identified company labels in that ranking. The optional `weekly` object may be supplied only from an approved national report for the same period. Without it, continuity is unavailable in the live panel; the historical evidence remains separately dated. No new chlorine or location totals are published in this pilot.
-
-The panel retains the last valid response in the current browser session on failure, with a connection warning, and marks data delayed after 15 minutes. A successful snapshot is not proof of ongoing task execution or water safety. The public API is configured for the GitHub Pages origin. The operational database and all credentials remain outside this repository.
-
-## V0.9 current-week continuity and Kurdistan data contract
-
-The public KPI is **reporting continuity (تداوم عملکرد)** only. It counts the union of direct and valid delegated person-days, with each eligible membership-day counted once. Current-week values run from Saturday through the current Tehran calendar day, including the incomplete current day. The estimate uses the last verified cached census and administrator roster; it excludes unverifiable groups and is provisional, not a replacement for the official weekly report.
-
-The existing GET endpoint `https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics` additionally returns `current` and `regions.kurdistan` after the Windows V0.9 upgrade. No separate Worker route is required. `current` includes `start`, `end`, `elapsed`, `groups`, `comparable`, `expected_person_days`, `overall_person_days`, `overall` (percentage or null if denominator unavailable), `method: "cached_verified_census"`, and `provisional: true`. `regions.kurdistan` has the same aggregate fields plus `messages` and `districts`; district rows provide only district name, message count, coverage, numerator, denominator and overall rate. The ten district labels are a fixed approved pilot scope; no identities or chat IDs are published. Missing rates are null, not zero. Regional totals reconcile to the district rows. The future live Kurdistan demo should use this object, label it as actual provisional reporting data, and remain separate from synthetic simulations. The endpoint continues to serve the existing aggregate schema if the publisher has not yet been upgraded.
-
-## V1.0 latest active roster estimate
-
-The current-week `method` can be `latest_active_roster` in addition to the older `cached_verified_census`. For V1.0 the denominator uses the latest locally recorded active human membership minus recorded active administrators, applied to each elapsed day. Direct messages and valid delegated credits count once per eligible person-day; departures and unmatched beneficiaries do not invalidate the whole group or add credit. Groups without human reception history or a nonempty recorded eligible roster remain unavailable, not zero. Changes to the current roster can revise earlier days of the open week; this is a provisional reporting metric, not a reconstructed historical membership census. The publisher writes the validated aggregate to the existing Cloudflare KV namespace using the authorized management CLI. The website accepts both methods during upgrade and labels national and regional coverage explicitly. No Worker redeployment is required for GET. The Kurdistan live display uses only the approved ten district aggregates and remains separate from the synthetic simulator.
-
-## Live client freshness and recovery
-
-The client polls the approved Cloudflare endpoint once per minute while visible and retries failures with capped backoff. It displays the actual publisher timestamp in Tehran time, relative data age, and connectivity status independently. A response older than the currently accepted snapshot is rejected. The last valid API response is cached in browser storage when permitted. `assets/data/live-metrics-fallback.json` is a dated, user-confirmed aggregate snapshot, not an automatically refreshed mirror; it is used only when newer valid data is unavailable and is never labelled live. After 15 minutes without a fresh publication the display marks the data delayed. HTTP, network/CORS, timeout and schema/clock errors are separately surfaced. The site does not access the operational SQLite database directly.
+Use a seven-day window and mark incomplete coverage with `partial`. The optional panel polls every 30 seconds while visible, marks data delayed after 90 seconds and restores its dated archive on failure. It is independent of the main aggregate feed and the Persian Kurdistan dashboard.
