@@ -14,9 +14,19 @@ The client polls once per minute while the page is visible. It retries failures 
 
 - A successful API response can still be delayed. The client flags publications older than 15 minutes or whose current reporting window ends before today in Tehran.
 - Browser storage retains only allowed fields from a validated summary when storage is available.
-- `assets/data/live-metrics-fallback.json` is a dated, approved fallback. It is never identified as a live connection.
+- `assets/data/live-metrics-fallback.json` is the latest successfully validated public mirror. It is never identified as a live connection. When the Worker is unreachable or delayed, the client tries the same-origin mirror and the public GitHub raw mirror; only a non-regressing, valid publication may replace data already displayed.
 
 A response with an earlier publication time cannot replace newer data. If a new national summary lacks a valid regional breakdown, the dashboard retains the last valid regional values for the session with their original time and a warning. Without a regional summary the current view stays unavailable.
+
+## Scheduled public mirror
+
+The workflow [Mirror public metrics and publish website](.github/workflows/mirror-public-metrics.yml) runs at minutes 07, 22, 37 and 52 UTC and can also be started manually. GitHub schedules are best-effort, not a real-time SLA.
+
+The script `scripts/mirror_metrics.py` fetches the approved public endpoint only, validates the national and ten-district aggregate schema and arithmetic, strips all non-allowlisted fields, rejects future or excessively old publications, and atomically updates the fallback only when the upstream publication time advances. Each newly mirrored publication is independently stored under `assets/data/metrics-history/YYYY-MM-DD/` (UTC dates). The archive represents successful mirror samples, not every five-minute publisher cycle; it is not a reconstruction of past data or an operational backup.
+
+The workflow commits the mirror and historical sample before building the public website. It explicitly uploads the website artifact and deploys to Pages because pushes using GITHUB_TOKEN do not trigger a branch-source Pages build. The growing historical directory is intentionally excluded from the Pages artifact; it remains available in the public repository. All language editions share one mirror. No bot process, database, Cloudflare credentials or Windows schedule is changed.
+
+For a conflict-free long-term deployment, use Settings > Pages > Build and deployment > Source > GitHub Actions if the repository is still configured for branch publishing. If automatic and custom deployments collide, do not overwrite or cancel an unknown deployment; allow the next scheduled run or manually rerun the workflow after the in-progress deployment completes. A successful mirror job alone does not establish that the Pages deployment succeeded. Verify the deploy job and the timestamp displayed on the public page.
 
 ## Feed version 1
 
