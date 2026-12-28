@@ -4,6 +4,7 @@
 
   const self=document.currentScript;
   const endpoint='https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics';
+  const rawMirror='https://raw.githubusercontent.com/moeen-khalooei/nww-website/main/assets/data/live-metrics-fallback.json';
   const section=document.querySelector('#evidence');
   if(!self||!section)return;
   const lang=(document.documentElement.lang||'en').split('-')[0];
@@ -165,10 +166,11 @@
     }
     const stamp=Date.parse(latest.updated);
     const late=stale(stamp,latest.current?.end||latest.messages.end);
-    const state=liveConnected?words.live:(snapshotSource==='snapshot'?words.saved:words.cached);
+    const mirrorLabel={fa:'نسخهٔ همگام‌شدهٔ سایت',en:'Website mirror',ar:'نسخة متزامنة من الموقع'}[lang];
+    const state=liveConnected?words.live:(snapshotSource==='mirror'?mirrorLabel:snapshotSource==='snapshot'?words.saved:words.cached);
     const time=publicationTime(stamp)+' '+words.tz;
     const line=[state,late?words.delayed:'',errorLabel(lastError),words.stamp+' '+time+' ('+ageLabel(stamp)+')'].filter(Boolean).join(' · ');
-    const summary=lastError?words.offline+state:(liveConnected&&late?words.delayed:state);
+    const summary=lastError?words.offline+state:[state,late?words.delayed:''].filter(Boolean).join(' · ');
     if(heroHeading)heroHeading.textContent=[words.network,summary,time].join(' · ');
     if(status.textContent!==line)status.textContent=line;
   }
@@ -252,7 +254,7 @@
       const saved=publicSnapshot(x);
       const region=saved.regions?.kurdistan;
       // A dated fallback can fill a missing region, but cannot regress either view.
-      if(latest&&stamp<=Date.parse(latest.updated)&&source==='snapshot'){
+      if(latest&&source!=='api'&&(stamp<Date.parse(latest.updated)||(stamp===Date.parse(latest.updated)&&(liveConnected||source==='snapshot')))){
         if(region&&(!regional||stamp>Date.parse(regional.updated))){
           regional={region,updated:saved.updated,source};
           emitRegion();
@@ -262,7 +264,7 @@
       if(latest&&stamp<Date.parse(latest.updated))throw Error('older snapshot');
       if(region)regional={region,updated:saved.updated,source};
       latest=saved;snapshotSource=source;liveConnected=source==='api';
-      if(liveConnected)lastError='';
+      if(liveConnected||source==='mirror')lastError='';
       if(source!=='snapshot'){
         try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}
       }
@@ -274,7 +276,17 @@
     }catch{
       try{localStorage.removeItem(storageKey)}catch{}
     }
+    // The same-origin mirror is always available to the page if Pages has been published.
     get(fallbackUrl,8000).then(x=>accept(x,'snapshot')).catch(()=>{});
+    async function refreshMirror(){
+      const results=await Promise.allSettled([get(fallbackUrl,8000),get(rawMirror,10000)]);
+      const candidates=results.filter(r=>r.status==='fulfilled').map(r=>r.value).filter(valid).sort((a,b)=>Date.parse(b.updated)-Date.parse(a.updated));
+      for(const x of candidates){
+        if(latest&&Date.parse(x.updated)<Date.parse(latest.updated))continue;
+        try{accept(x,'mirror');return true}catch{}
+      }
+      return false;
+    }
     let failures=0,retryTimer=null;
     async function refresh(){
       if(busy||document.hidden)return;
@@ -282,10 +294,12 @@
       try{
         const x=await get(url);
         accept(x,'api');failures=0;
+        if(stale(Date.parse(x.updated),x.current?.end||x.messages.end))await refreshMirror();
         if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null}
       }catch(e){
         liveConnected=false;lastError=String(e?.message||'network').slice(0,48);failures++;
         console.warn('[NWW live metrics]',lastError);
+        await refreshMirror();
         updateFreshness();
         if(retryTimer===null){retryTimer=setTimeout(()=>{retryTimer=null;refresh()},Math.min(60000,10000*failures))}
       }finally{busy=false}
