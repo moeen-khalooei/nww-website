@@ -3,6 +3,12 @@
   'use strict';
   const find = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
+  const language = document.documentElement.lang;
+  const words = {
+    en: {pause:'Pause motion', resume:'Resume motion', diagram:'Resume diagram animation'},
+    ar: {pause:'إيقاف الحركة', resume:'استئناف الحركة', diagram:'استئناف حركة المخطط'},
+    fa: {pause:'توقف حرکت', resume:'ادامهٔ حرکت', diagram:'ادامه حرکت نمودار'}
+  }[language];
   const diagram = find('#hero-pyramid');
   const connectionLayer = find('#connections');
   const card = find('#hero-organization-card');
@@ -15,13 +21,12 @@
   const caption = find('.route-note');
   const trace = find('#hero-actor-trace');
   const menu = find('#main-nav');
-  const toggle = find('.menu-toggle');
-  const more = menu.querySelector('details');
   const pages = all('main > section[id]');
   const homeTitle = document.title;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const svg = find('#isoscene');
   const fieldMotion = find('#motion');
+  const pauseDiagram = motion.getAttribute('aria-label');
   let paused = reduced.matches;
   let active = 'top';
   let trigger = picker;
@@ -206,10 +211,10 @@
 
   function syncMotion() {
     document.body.classList.toggle('paused', paused);
-    fieldMotion.textContent = paused ? 'ادامهٔ حرکت' : 'توقف حرکت';
+    fieldMotion.textContent = paused ? words.resume : words.pause;
     fieldMotion.setAttribute('aria-pressed', String(paused));
     motion.setAttribute('aria-pressed', String(paused));
-    motion.title = paused ? 'ادامه حرکت نمودار' : 'توقف حرکت نمودار';
+    motion.title = paused ? words.diagram : pauseDiagram;
     motion.setAttribute('aria-label', motion.title);
     diagram.classList.toggle('still', paused || active !== 'top' || document.hidden || !card.hidden || !inView);
     if (paused || active !== 'ecosystem' || document.hidden) svg.pauseAnimations?.();
@@ -228,26 +233,9 @@
   reduced.addEventListener?.('change', e => { paused = e.matches; syncMotion(); });
   document.addEventListener('visibilitychange', syncMotion);
 
-  function toggleMenu(open) {
-    menu.classList.toggle('open',open);
-    toggle.setAttribute('aria-expanded',String(open));
-    toggle.setAttribute('aria-label',open ? 'بستن منوی اصلی' : 'باز کردن منوی اصلی');
-    if (!open) more.open = false;
-  }
-  toggle.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
-  document.addEventListener('click', e => {
-    if (!more.contains(e.target) || e.target.closest('a')) more.open = false;
-    if (!toggle.contains(e.target) && (!menu.contains(e.target) || e.target.closest('a'))) toggleMenu(false);
-  });
-  menu.addEventListener('focusout', e => {
-    if (!more.contains(e.relatedTarget)) more.open = false;
-    if (!menu.contains(e.relatedTarget) && !toggle.contains(e.relatedTarget)) toggleMenu(false);
-  });
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (more.open) { more.open = false; more.querySelector('summary').focus(); }
-    else if (menu.classList.contains('open')) { toggleMenu(false); toggle.focus(); }
-    else if (active === 'top' && !card.hidden) overview();
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (active === 'top' && !card.hidden) overview();
     else if (active === 'top' && diagram.dataset.flow !== 'all') chooseFlow('all');
   });
 
@@ -274,7 +262,6 @@
       if (link.hash === '#'+active) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
-    toggleMenu(false);
     syncMotion();
     if (event) focusPage();
   }
@@ -293,40 +280,4 @@
   picker.value = 'overview';
   setFlow('all');
   route();
-  /* Count up only documented, dated aggregates; never simulate incoming live data. */
-  const metricCounters=[...document.querySelectorAll("[data-count-target]")];
-  const runningCounters=new Map();
-  function countText(el,n){
-    const digits=Number(el.dataset.countDecimals)||0;
-    return new Intl.NumberFormat(document.documentElement.lang==="fa"?"fa-IR":"en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(n)+(el.dataset.countSuffix||"");
-  }
-  function completeCounter(el){
-    const token=runningCounters.get(el);if(token!==undefined)cancelAnimationFrame(token);
-    runningCounters.delete(el);el.querySelector(".count-display").textContent=countText(el,Number(el.dataset.countTarget));el.dataset.counted="true";
-  }
-  function startCounter(el){
-    if(el.dataset.counted||runningCounters.has(el))return;
-    if(reduced.matches||paused){completeCounter(el);return}
-    const out=el.querySelector(".count-display"),target=Number(el.dataset.countTarget),duration=1450;
-    out.textContent=countText(el,0);
-    let t0;
-    function tick(now){
-      if(reduced.matches||paused||document.hidden){completeCounter(el);return}
-      if(t0===undefined)t0=now;
-      const p=Math.min(1,(now-t0)/duration);
-      out.textContent=countText(el,target*(1-Math.pow(1-p,3)));
-      if(p<1)runningCounters.set(el,requestAnimationFrame(tick));else completeCounter(el);
-    }
-    runningCounters.set(el,requestAnimationFrame(tick));
-  }
-  const countObserver=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{if(entry.isIntersecting){countObserver.unobserve(entry.target);startCounter(entry.target)}});
-  },{threshold:.25}):null;
-  metricCounters.forEach(el=>{if(countObserver)countObserver.observe(el);else if(!el.closest("[hidden]"))startCounter(el)});
-  function finishActiveCounters(){if(reduced.matches||paused||document.hidden)for(const el of runningCounters.keys())completeCounter(el)}
-  document.addEventListener("visibilitychange",finishActiveCounters);
-  if(reduced.addEventListener)reduced.addEventListener("change",finishActiveCounters);
-  motion.addEventListener("click",finishActiveCounters);
-  if(!countObserver)window.addEventListener("hashchange",()=>metricCounters.filter(el=>!el.closest("[hidden]")).forEach(startCounter));
-
 })();

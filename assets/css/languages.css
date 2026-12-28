@@ -1,0 +1,181 @@
+/* The same artwork, typeface, controls and page layouts are used in all three languages. */
+html[lang=en] {
+  --english-leading:1.65;
+}
+:lang(en):is(.institution,.product div,.product b,.foot-name b) { text-align:left }
+html[lang=en] :is(h1,h2,h3,.metrics-grid strong,.k-stat strong) { letter-spacing:-.025em }
+html[lang=en] .section p { line-height:var(--english-leading) }
+html[lang=en] .section :is(h3,h4) { line-height:1.38 }
+html[lang=en] .section .view-title h2 { line-height:1.19; margin-block:10px 12px }
+html[lang=en] .section .crumb .glyph { transform:rotate(-90deg) }
+html[lang=en] :is(.action,.intro-links a:first-child) .glyph,
+html[lang=en] #journey #next-stage:not(.restart) .glyph { transform:none }
+html[lang=en] :is(#hero-camera-back,#previous-stage) .glyph,
+html[lang=en] #journey #next-stage.restart .glyph { transform:rotate(180deg) }
+html[lang=en] .choose-level .glyph { left:auto; right:.65em }
+html[lang=en] .stat strong,html[lang=en] .archives strong { direction:ltr }
+html[lang=en] .architecture li:not(:last-child)::after { right:auto; left:26px }
+html[lang=en] .phases li + li::before { right:auto; left:calc(-1 * var(--gap) - 2px) }
+html[lang=en] #journey .step-button:not(:last-child)::after,
+html[lang=en] .roles .tier-stack button::after { transform:rotate(225deg) }
+html[lang=en] #motion { left:auto; right:14px }
+html[lang=en] .k-stat .view-icon { left:auto; right:7% }
+html[lang=en] .k-stat h4 { padding-left:0; padding-right:46px }
+html[lang=en] .k-stat strong,html[lang=en] .k-output h3 { text-align:left }
+html[lang=en] .k-list th:first-child,html[lang=en] .k-list tbody button { text-align:start }
+html[lang=en] .k-list td bdi { text-align:end }
+html[lang=en] .k-meter { transform:scaleX(-1) }
+html[lang=en] .k-ranking { --rail:23% }
+html[lang=en] .k-stat small { line-height:1.5 }
+html[lang=en] .k-ranking strong { white-space:nowrap }
+html[lang=en] .k-radial span { max-width:85%; line-height:1.25; text-align:center }
+html[lang=en] .k-values dt { line-height:1.42 }
+html[lang=en] .k-values div { display:grid; align-content:space-between; padding-inline:6px }
+html[lang=en] .k-overview .k-head h3 { flex:1 }
+html[lang=en] #platform .network-name { letter-spacing:.025em }
+html[lang=en] #journey .workflow-list b { flex:0 1 30% }
+html[lang=en] #journey .workflow-list span { flex:1 }
+html[lang=en] .foot-name span:last-child { max-width:17em }
+html[lang=en] .foot-row { line-height:1.48 }
+html[lang=en] .metrics-grid a { font-size:clamp(14px,.99vw,18px) }
+html[lang=en] .metric-icon { grid-row:1 / 3 }
+html[lang=en] .languages a+a { box-shadow:inset -1px 0 #c8e2ee }
+html[lang=en] #site-title { line-height:1.14; letter-spacing:-.035em }
+html[lang=en] #top .introduction p { line-height:1.65; font-weight:510 }
+html[lang=en] #top { position:relative; isolation:isolate; background:linear-gradient(#edfafe,#d5f6fe) }
+html[lang=en] #top::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1; transform:scaleX(-1);
+  background:url(../art/water.svg) center bottom/100% min(9.78vw,180px) no-repeat,
+    radial-gradient(ellipse at 61% 34%,white,transparent 70%);
+}
+
+/* Only the unlabelled map and its connectors are reflected. Controls keep native reading order. */
+html[lang=en] #hero-pyramid [data-actor=core],
+html[lang=en] #hero-pyramid [data-actor=core] :is(b,small) { text-align:left; direction:ltr }
+@container (min-width:675.01px) {
+  html[lang=en] .model,html[lang=en] .selected-art svg:has(use[href*="platforms.svg"]) { transform:scaleX(-1) }
+  html[lang=en] .network:not(.inspecting) .network-controls { left:auto; right:2.5cqw }
+  html[lang=en] #hero-pyramid .water-levels button,
+  html[lang=en] #hero-pyramid [data-actor=core] { left:auto; right:73%; text-align:left }
+  html[lang=en] #hero-pyramid .health-levels button { left:auto; right:2.5% }
+  html[lang=en] #hero-pyramid .health-levels svg { right:auto; left:-.45cqw }
+  html[lang=en] #hero-pyramid .quarterly { left:auto; right:27.7% }
+  html[lang=en] #hero-pyramid .health-levels b { font-size:1.44cqw }
+  html[lang=en] #hero-pyramid .health-levels small { font-size:1.22cqw; line-height:1.18; text-wrap:balance }
+  html[lang=en] #hero-pyramid .water-levels b { font-size:1.66cqw }
+  html[lang=en] #hero-pyramid .water-levels small,html[lang=en] #hero-pyramid [data-actor=core] small { font-size:1.29cqw }
+  html[lang=en] #hero-flow-legend button { font-size:1.77cqw; gap:1.02cqw }
+  html[lang=en] #hero-actor-select { font-size:1.78cqw }
+  html[lang=ar] #hero-pyramid [data-actor=company] b { font-size:1.57cqw }
+  html[lang=ar] #hero-pyramid [data-actor=hq] small { font-size:1.2cqw }
+}
+@container (max-width:675px) {
+  html[lang=en] .water-levels { padding:0 0 0 2.5cqw; margin:0 .75cqw 0 0 }
+  html[lang=en] #hero-flow-legend button { font-size:clamp(12px,3.53cqw,17px); gap:.45em }
+  html[lang=en] .health-levels button :is(b,small) { line-height:1.25 }
+  html[lang=en] .actor-actions { flex-wrap:wrap }
+  html[lang=en] #hero-pyramid .water-levels b { font-size:clamp(11px,3.45cqw,17px) }
+  html[lang=ar] #hero-pyramid [data-actor=company] b { font-size:clamp(11px,3.15cqw,16px) }
+}
+@media (min-width:1051px) {
+  html[lang=en] #site-title { font-size:11cqw }
+  html[lang=en] .intro-links { gap:4cqw; font-size:4cqw }
+  html[lang=en] .intro-links a:first-child { padding-inline:1em }
+}
+@media (min-width:1101px) {
+  html:not([lang=fa]) .mast-inner { grid-template-columns:auto 1fr auto; gap:12px }
+  html:not([lang=fa]) #main-nav { justify-content:center }
+  html[lang=en] #main-nav > a,html[lang=en] #main-nav summary { padding-inline:.8em }
+  html[lang=en] #main-nav .more-nav>div { inset-inline-start:auto; inset-inline-end:0 }
+}
+@media (min-width:761px) and (max-width:1050px) {
+  html[lang=en] #site-title { font-size:4.5cqw }
+  html[lang=en] #top .introduction p { font-size:clamp(15px,1.95cqw,18px) }
+  html[lang=en] .intro-links { gap:.95em }
+}
+@media (max-width:1100px) {
+  html[lang=en] #main-nav { right:auto; left:2% }
+  html:not([lang=fa]) #main-nav details a { white-space:normal; line-height:1.42 }
+}
+@media (max-width:760px) {
+  html[lang=en] .view-art { left:auto; right:-2% }
+  .view-title .crumb { max-width:65% }
+  html[lang=en] .view-title .crumb { line-height:1.25 }
+  html[lang=en] .architecture li:not(:last-child)::after { left:22px }
+  html[lang=en] #motion { right:7px }
+  html[lang=en] .phases li + li::before { left:48px }
+  html[lang=en] .foot-name { justify-content:center }
+  html:not([lang=fa]) .foot-row nav { flex-wrap:wrap; justify-content:center }
+  html[lang=en] .foot-row nav a { font-size:13px }
+  html[lang=en] .metrics-grid a { font-size:14px }
+  html[lang=en] .k-list td,html[lang=en] .k-list th { padding-inline:3px }
+}
+@media (max-width:680px) {
+  html[lang=en] .k-stat h4 { padding-right:0 }
+  html[lang=en] .k-stat strong { font-size:clamp(21px,6vw,26px) }
+  html[lang=en] .k-ranking { --rail:24% }
+  html[lang=en] .k-list table,html[lang=en] .k-list thead { font-size:12px }
+  html[lang=en] .k-list thead th { line-height:1.18; white-space:normal }
+  html[lang=en] .k-list th:first-child { width:24% }
+  html[lang=en] .k-list td:nth-child(2) { white-space:nowrap }
+  html[lang=en] .k-period { gap:4px }
+  html[lang=en] .k-period h3 { font-size:17px }
+  html[lang=en] #k-area { min-width:0 }
+  html[lang=en] #demo .k-tabs button { line-height:1.3 }
+  html[lang=en] .k-select { flex-wrap:wrap }
+}
+@media(max-width:550px) {
+  html[lang=en] .institution { line-height:1.3; max-width:43% }
+  html[lang=en] .institution .sign { width:2.8em }
+  html[lang=en] .intro-links { gap:1.15em }
+  html[lang=en] .metrics-grid a { font-size:16px }
+  html:not([lang=fa]) #main-nav > a { padding-inline:5px; white-space:normal; text-align:center }
+}
+@media(max-width:480px) {
+  html:not([lang=fa]) #journey .step-button { flex-direction:column; align-items:flex-start; padding:11px }
+  html:not([lang=fa]) #journey .step-button b { line-height:1.2 }
+  html[lang=en] #journey .story-controls button { font-size:13px; padding-inline:9px; gap:4px }
+  html[lang=en] #demo .k-ranking { --rate:52px; --volume:44px; --rail:25% }
+  html[lang=en] #k-live-rows button,html[lang=en] .k-bar-header { gap:5px; font-size:13px; padding-inline:4px }
+}
+@media(max-width:400px) {
+  html[lang=en] #demo .k-select { flex-direction:column; align-items:stretch }
+  html[lang=en] #demo .k-head { gap:6px }
+  html[lang=en] .k-list td,html[lang=en] .k-list th { padding-inline:2px }
+  html[lang=en] .k-list table,html[lang=en] .k-list thead { font-size:11px }
+  html[lang=en] .k-values dt { font-size:11px }
+}
+
+/* Keep the storage note with its channels in both the two- and three-column layouts. */
+.architecture .channels + p { grid-column:-2 / -1 }
+.architecture .channels, .architecture .channel { min-width:0; max-width:100% }
+.architecture .channel { flex-wrap:wrap; row-gap:4px }
+.architecture .channel small { min-width:0; overflow-wrap:anywhere }
+#platform .service-card .service-foot { color:#496572 }
+@media(max-width:400px) {
+  .architecture li { grid-template-columns:42px minmax(0,1fr); gap:7px 10px }
+  .architecture h3 { overflow-wrap:anywhere; font-size:16px }
+  html[lang=en] #k-bars .k-weekday { writing-mode:horizontal-tb; transform:none }
+}
+
+/* Give translated links room to wrap without separating the two footer actions. */
+@media(max-width:760px) {
+  .foot-row nav { display:grid; grid-template-columns:1fr 1fr; max-width:100% }
+  .foot-row nav a { justify-content:center; text-wrap:balance; line-height:1.45 }
+  .foot-row nav a .glyph { flex-shrink:0 }
+  .mission summary { min-height:32px }
+  .mission details a { display:inline-flex; align-items:center; min-height:36px }
+}
+@media(max-width:369px) {
+  .foot-row nav { grid-template-columns:1fr; min-width:70% }
+}
+@media(max-width:550px) {
+  html[lang=en] .institution small { display:block; font-size:.86em; line-height:1.2 }
+  html[lang=en] .product span { font-size:.88em }
+  html[lang=en] .intro-links { gap:.85em; font-size:clamp(12px,3.65vw,16px) }
+  html[lang=en] .intro-links a:first-child { padding-inline:.85em }
+}
+@media(min-width:1051px) {
+  html[lang=en] .intro-links { font-size:3.85cqw; gap:3cqw }
+  html[lang=en] .product span { font-size:.88em }
+}

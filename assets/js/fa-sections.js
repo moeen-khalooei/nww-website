@@ -46,6 +46,14 @@ const stopPlay = (() => {
   const previous = root.querySelector('#previous-stage');
   const next = root.querySelector('#next-stage');
   const play = root.querySelector('#play');
+  const autoLabel = play.textContent;
+  const nextLabel = next.querySelector('span').textContent;
+  const {restart, stop} = {
+    fa:{restart:'بازگشت به آغاز',stop:'توقف پخش'},
+    en:{restart:'Restart',stop:'Pause'},
+    ar:{restart:'العودة للبداية',stop:'إيقاف العرض'}
+  }[document.documentElement.lang];
+  const direction = document.documentElement.dir === 'rtl' ? 1 : -1;
   const last = steps.length - 1;
   let index = 0;
   let interval = null;
@@ -54,7 +62,7 @@ const stopPlay = (() => {
     clearInterval(interval);
     interval = null;
     play.setAttribute('aria-pressed', 'false');
-    play.textContent = 'پخش خودکار';
+    play.textContent = autoLabel;
   }
 
   function show(i) {
@@ -66,7 +74,7 @@ const stopPlay = (() => {
     });
     if (i === 0 && document.activeElement === previous) next.focus({preventScroll:true});
     previous.disabled = i === 0;
-    next.querySelector('span').textContent = i === last ? 'بازگشت به آغاز' : 'مرحلهٔ بعد';
+    next.querySelector('span').textContent = i === last ? restart : nextLabel;
     next.classList.toggle('restart', i === last);
     if (i === last) pause();
   }
@@ -75,7 +83,7 @@ const stopPlay = (() => {
     step.addEventListener('click', () => { pause(); show(i); });
     step.addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
-      const target = {ArrowLeft:i+1, ArrowRight:i-1, Home:0, End:last}[e.key];
+      const target = {ArrowLeft:i+direction, ArrowRight:i-direction, Home:0, End:last}[e.key];
       if (target === undefined) return;
       e.preventDefault();
       const button = steps[(target + steps.length) % steps.length];
@@ -89,7 +97,7 @@ const stopPlay = (() => {
     if (interval !== null) { pause(); return; }
     if (index === last) show(0);
     play.setAttribute('aria-pressed', 'true');
-    play.textContent = 'توقف پخش';
+    play.textContent = stop;
     interval = setInterval(() => show(index + 1), 8000);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });

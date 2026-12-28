@@ -30,7 +30,7 @@ These are dated internal operational records. Group memberships are not unique p
 
 ## About this repository
 
-This repository contains the public website in English, Persian and Arabic. The [Persian Kurdistan dashboard](https://moeen-khalooei.github.io/nww-website/fa/#demo) displays the public reporting summary for ten districts and a separate closed-week comparison. The [metrics notes](PUBLIC_METRICS.md) describe the sources, publication times and definitions. The guided reporting walkthrough uses an illustrative example.
+This repository contains the public website in English, Persian and Arabic. The Kurdistan dashboard in [Persian](https://moeen-khalooei.github.io/nww-website/fa/#demo), [Arabic](https://moeen-khalooei.github.io/nww-website/ar/#demo) and [English](https://moeen-khalooei.github.io/nww-website/en/#demo) displays the public reporting summary for ten districts and a separate closed-week comparison. The [metrics notes](PUBLIC_METRICS.md) describe the sources, publication times and definitions. The guided reporting walkthrough uses an illustrative example.
 
 The operational software and confidential field records are not published as part of this repository. No international endorsement is implied.
 

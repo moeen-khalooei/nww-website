@@ -1,6 +1,6 @@
 # Public reporting metrics
 
-The site reads aggregate reporting activity from the [public metrics service](https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics). The Persian home page and national evidence view share the same publication as the Kurdistan dashboard. The dashboard uses only the ten approved Kurdistan districts. National totals never substitute for regional values.
+The site reads aggregate reporting activity from the [public metrics service](https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics). The home page and national evidence view in each language share the same publication as the Kurdistan dashboard. The dashboard uses only the ten approved Kurdistan districts. National totals never substitute for regional values.
 
 A message, a recorded membership-day or a number extracted from a message cannot establish drinking-water quality. Evaluation requires the applicable field and laboratory checks.
 
@@ -16,7 +16,7 @@ The client polls once per minute while the page is visible. It retries failures 
 - Browser storage retains only allowed fields from a validated summary when storage is available.
 - `assets/data/live-metrics-fallback.json` is a dated, approved fallback. It is never identified as a live connection.
 
-A response with an earlier publication time cannot replace newer data. If a new national summary lacks a valid regional breakdown, the Persian dashboard retains the last valid regional values for the session with their original time and a warning. Without a regional summary the current view stays unavailable.
+A response with an earlier publication time cannot replace newer data. If a new national summary lacks a valid regional breakdown, the dashboard retains the last valid regional values for the session with their original time and a warning. Without a regional summary the current view stays unavailable.
 
 ## Feed version 1
 
@@ -34,7 +34,7 @@ Reporting continuity (تداوم عملکرد) is 100 times credited membership-
 
 Each district row carries its approved name, group and comparable counts, expected and credited membership-days, overall percentage and message count. The client checks the ten names for uniqueness, validates each rate and reconciles totals before displaying the regional view.
 
-The Persian dashboard listens for `nww:kurdistan` on `window` before the shared script loads. Its detail contains only `region`, `updated`, `connected`, `stale`, `error` and `source`. A `nww:refresh` event requests a refresh through the same client. No additional API route is required.
+The dashboard listens for `nww:kurdistan` on `window` before the shared script loads. Its detail contains only `region`, `updated`, `connected`, `stale`, `error` and `source`. A `nww:refresh` event requests a refresh through the same client. No additional API route is required.
 
 ## Dated Kurdistan comparison
 
@@ -45,12 +45,6 @@ The Persian dashboard listens for `nww:kurdistan` on `window` before the shared 
 - Message counts cover human messages in each group. Numeric readings and joint monitoring entries come from the closed-week report.
 - The current week's aggregate feed cannot refresh these two historical series. To replace them, reconcile a fresh closed-week report with the private archive and publish only its approved aggregate fields.
 
-## Existing weekly report integration
+## Languages
 
-The separate weekly report panel in the other language versions defaults to the dated 12–18 December 2026 national archive. Its optional `nww-public-weekly` meta setting accepts an approved HTTPS URL with CORS and this exact JSON schema. The following values are illustrative.
-
-```json
-{"version":1,"start":"2026-12-12","end":"2026-12-18","updated":"2026-12-18T16:30:00Z","partial":false,"continuity":75.5,"comparable":40,"groups":42,"messages":6000,"readings":3200}
-```
-
-Use a seven-day window and mark incomplete coverage with `partial`. The optional panel polls every 30 seconds while visible, marks data delayed after 90 seconds and restores its dated archive on failure. It is independent of the main aggregate feed and the Persian Kurdistan dashboard.
+All three editions use the same national and regional feed, the same validated district keys and the same archived totals. The Persian view uses the Solar Hijri calendar. English and Arabic use the Gregorian calendar. Publication times and daily cut-offs use Tehran time.
