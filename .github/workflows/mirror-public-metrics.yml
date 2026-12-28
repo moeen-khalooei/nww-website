@@ -35,7 +35,7 @@ jobs:
             echo "::warning::Upstream not available or invalid. Last valid mirror preserved."
             exit 0
           fi
-          git add -- assets/data/live-metrics-fallback.json assets/data/metrics-history/
+          git add -- assets/data
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "nww-metrics[bot]"
           git config user.email "nww-metrics[bot]@users.noreply.github.com"
@@ -45,7 +45,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
   build:
     needs: mirror
-    if: ${{ needs.mirror.result == 'success' && (needs.mirror.outputs.changed == 'true' || github.event_name != 'schedule') }}
+    if: ${{ needs.mirror.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
