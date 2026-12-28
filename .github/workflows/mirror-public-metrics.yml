@@ -1,0 +1,80 @@
+name: Mirror public metrics and publish website
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'assets/data/metrics-history/**'
+      - 'assets/data/live-metrics-fallback.json'
+      - 'PUBLIC_METRICS.md'
+permissions:
+  contents: read
+concurrency:
+  group: nww-public-metrics-pages
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and archive upstream aggregate
+        id: sync
+        shell: bash
+        run: |
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          if ! python3 scripts/mirror_metrics.py; then
+            echo "::warning::Upstream not available or invalid. Last valid mirror preserved."
+            exit 0
+          fi
+          git add -- assets/data/live-metrics-fallback.json assets/data/metrics-history/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "nww-metrics[bot]"
+          git config user.email "nww-metrics[bot]@users.noreply.github.com"
+          git commit -m "Archive validated public metrics"
+          # Refuse to overwrite any concurrent changes; retry on the next schedule.
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  build:
+    needs: mirror
+    if: ${{ needs.mirror.result == 'success' && (needs.mirror.outputs.changed == 'true' || github.event_name != 'schedule') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Stage public website only
+        run: |
+          mkdir -p _site
+          cp -a index.html fa en ar assets i18n.js robots.txt sitemap.xml .nojekyll _site/
+          rm -rf _site/assets/data/metrics-history
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated snapshot and website
+        id: deployment
+        uses: actions/deploy-pages@v4
