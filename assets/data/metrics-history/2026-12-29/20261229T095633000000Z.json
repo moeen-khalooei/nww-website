@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "updated": "2026-12-29T09:56:33Z",
+  "messages": {
+    "count": 1307956,
+    "start": "2026-06-11",
+    "end": "2026-12-29"
+  },
+  "report": {
+    "start": "2026-12-19",
+    "end": "2026-12-25",
+    "groups": 507,
+    "companies": 35
+  },
+  "current": {
+    "groups": 506,
+    "comparable": 504,
+    "expected_person_days": 23680,
+    "overall_person_days": 16093,
+    "overall": 67.96,
+    "start": "2026-12-26",
+    "end": "2026-12-29",
+    "elapsed": 4,
+    "method": "latest_active_roster",
+    "provisional": true
+  },
+  "regions": {
+    "kurdistan": {
+      "groups": 10,
+      "comparable": 10,
+      "expected_person_days": 2564,
+      "overall_person_days": 1897,
+      "overall": 73.99,
+      "start": "2026-12-26",
+      "end": "2026-12-29",
+      "elapsed": 4,
+      "method": "latest_active_roster",
+      "provisional": true,
+      "messages": 4514,
+      "districts": [
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 288,
+          "overall_person_days": 204,
+          "overall": 70.83,
+          "name": "بانه",
+          "messages": 306
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 176,
+          "overall_person_days": 132,
+          "overall": 75,
+          "name": "بیجار",
+          "messages": 404
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 152,
+          "overall_person_days": 116,
+          "overall": 76.32,
+          "name": "دهگلان",
+          "messages": 183
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 300,
+          "overall_person_days": 215,
+          "overall": 71.67,
+          "name": "دیواندره",
+          "messages": 343
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 212,
+          "overall_person_days": 159,
+          "overall": 75,
+          "name": "سروآباد",
+          "messages": 243
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 416,
+          "overall_person_days": 325,
+          "overall": 78.12,
+          "name": "سقز",
+          "messages": 1092
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 272,
+          "overall_person_days": 197,
+          "overall": 72.43,
+          "name": "سنندج",
+          "messages": 357
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 228,
+          "overall_person_days": 180,
+          "overall": 78.95,
+          "name": "قروه",
+          "messages": 607
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 292,
+          "overall_person_days": 190,
+          "overall": 65.07,
+          "name": "مریوان",
+          "messages": 461
+        },
+        {
+          "groups": 1,
+          "comparable": 1,
+          "expected_person_days": 228,
+          "overall_person_days": 179,
+          "overall": 78.51,
+          "name": "کامیاران",
+          "messages": 518
+        }
+      ]
+    }
+  }
+}
