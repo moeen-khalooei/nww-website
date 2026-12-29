@@ -5,7 +5,8 @@
   const self=document.currentScript;
   const endpoint='https://nww-public-metrics.khalooei-nww.workers.dev/v1/metrics';
   const rawMirror='https://raw.githubusercontent.com/moeen-khalooei/nww-website/main/assets/data/live-metrics-fallback.json';
-  const section=document.querySelector('#evidence');
+  const profile=document.querySelector('[data-live-profile]');
+  const section=document.querySelector('#evidence')||profile;
   if(!self||!section)return;
   const lang=(document.documentElement.lang||'en').split('-')[0];
   const locale={fa:'fa-IR-u-ca-persian',ar:'ar-EG-u-ca-gregory-nu-arab',en:'en-GB'}[lang];
@@ -13,7 +14,7 @@
   const words={
     fa:{
       title:'وضعیت گزارش‌دهی در کشور',loading:'در حال دریافت آمار شبکه…',
-      labels:['پیام کاربران','گروه در گزارش هفتگی','شرکت در گزارش هفتگی','برآورد تداوم عملکرد'],
+      labels:['پیام‌های همکاران','گروه در گزارش هفتگی','شرکت در گزارش هفتگی','برآورد تداوم عملکرد'],
       unavailable:'برآورد تداوم عملکرد در دسترس نیست.',
       scope:'این آمار فعالیت شبکه را نشان می‌دهد. تأیید کیفیت آب به بررسی میدانی و آزمایش نیاز دارد.',
       source:'مشاهدهٔ داده‌های تجمیعی شبکهٔ آبداران',network:'شبکهٔ آبداران',
@@ -29,7 +30,7 @@
     },
     ar:{
       title:'الإبلاغ على المستوى الوطني',loading:'جارٍ تحميل بيانات الشبكة…',
-      labels:['رسائل المستخدمين','مجموعات التقرير الأسبوعي','شركات التقرير الأسبوعي','تقدير انتظام الإبلاغ'],
+      labels:['رسائل الزملاء','مجموعات التقرير الأسبوعي','شركات التقرير الأسبوعي','تقدير انتظام الإبلاغ'],
       unavailable:'لا يتوفر تقدير لانتظام الإبلاغ.',
       scope:'تبيّن الأرقام نشاط الشبكة. ويتطلب التحقق من جودة المياه فحوصًا ميدانية ومخبرية.',
       source:'عرض البيانات المجمّعة لشبكة مشغّلي مياه الريف',network:'شبكة مشغّلي مياه الريف',
@@ -45,7 +46,7 @@
     },
     en:{
       title:'National reporting activity',loading:'Loading network data…',
-      labels:['User messages','Groups in weekly report','Utilities in weekly report','Estimated continuity'],
+      labels:['Staff messages','Groups in weekly report','Utilities in weekly report','Estimated continuity'],
       unavailable:'No estimate of reporting continuity is available.',
       scope:'These figures measure reporting activity. Water quality requires field checks and laboratory tests.',
       source:'View the network’s aggregate data',network:'Rural water network',
@@ -70,7 +71,7 @@
   const root=document.createElement('article');
   root.className='panel national';
   root.id='live-national-metrics';
-  add(root,'h3',words.title);
+  add(root,'h3',profile?{fa:'آمار عملکرد سامانه',en:'System performance figures',ar:'إحصاءات أداء النظام'}[lang]:words.title);
   const status=add(root,'p',words.loading);
   status.setAttribute('role','status');
   const list=add(root,'dl');
@@ -90,7 +91,7 @@
   add(root,'p',words.scope);
   const wrap=section.querySelector('.wrap.content')||section.querySelector('.wrap')||section;
   const anchor=section.querySelector('.subheading')||section.querySelector('.evidence-grid');
-  if(anchor)anchor.before(root);else wrap.append(root);
+  if(profile)profile.replaceChildren(root);else if(anchor)anchor.before(root);else wrap.append(root);
 
   const fmt=new Intl.NumberFormat(locale).format;
   const decimal=new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2}).format;
@@ -183,6 +184,8 @@
       cell.textContent=values[i];
       add(cell,'small',periods[i]);
     });
+    document.querySelectorAll('[data-metric-messages]').forEach(el=>{el.textContent=values[0]});
+    document.querySelectorAll('[data-metric-message-period]').forEach(el=>{el.textContent=periods[0]});
     const c=x.current;
     note.textContent=c?words.coverage(fmt(c.groups),fmt(c.comparable),
       c.method==='latest_active_roster'?words.roster:words.census):words.unavailable;
