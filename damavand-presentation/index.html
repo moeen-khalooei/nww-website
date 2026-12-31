@@ -1,29 +1,344 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f5"><title>دماوند | فناوری در خدمت آینده انرژی</title>
-<style>
-:root{--ink:#142e33;--muted:#5c7073;--paper:#f7f8f5;--line:#dce5e0;--green:#086b60;--blue:#1764b2;--orange:#b95420;--accent:#086b60;--nav:66px;--foot:62px}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:Vazirmatn,"Vazir","Tahoma","Arial",sans-serif}body{overflow:hidden}button,a,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #288a86;outline-offset:4px}a{color:inherit}header{position:fixed;inset:0 0 auto;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;gap:20px;background:#f7f8f5f2;backdrop-filter:blur(14px);z-index:20;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:bold;font-size:16px;white-space:nowrap}.brand svg{width:39px;height:39px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px;direction:ltr;text-align:right}.nav{display:flex;align-items:center;gap:4px}.nav button,.plain{background:none;border:0;color:var(--muted);padding:10px 13px;border-radius:9px;font-size:13px}.nav button.active,.nav button:hover,.plain:hover{background:#e5eeea;color:var(--green)}.tools{display:flex;gap:4px;align-items:center}.tools button{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--ink);font-size:12px;white-space:nowrap}.tools button:hover{border-color:var(--green)}main{position:fixed;inset:var(--nav) 0 var(--foot);overflow:hidden}.slide{position:absolute;inset:0;display:none;overflow:auto;overscroll-behavior:contain;background:var(--paper)}.slide.active{display:block;animation:enter .42s ease both}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.wrap{width:min(1400px,100%);min-height:100%;margin:auto;padding:clamp(26px,5vh,72px) 6vw;display:flex;flex-direction:column;justify-content:center;position:relative;gap:clamp(14px,2.4vh,30px)}.split{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:.2px}.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}.en{direction:ltr;display:inline-block;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5.1vw,76px);line-height:1.37;letter-spacing:-2px}h2{font-size:clamp(28px,3.5vw,54px);line-height:1.45;letter-spacing:-1px}h3{font-size:clamp(16px,1.5vw,23px);line-height:1.6}p{line-height:1.95;color:var(--muted);font-size:clamp(13px,1.25vw,18px)}.lead{font-size:clamp(15px,1.5vw,22px);max-width:850px}.accent{color:var(--accent)}.muted{color:var(--muted)}.textstack{display:grid;gap:20px}.tagline{border-right:3px solid var(--accent);padding:4px 15px 4px 0}.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{font-size:12px;padding:8px 12px;border-radius:99px;background:#e6eeea;color:var(--green)}.btn{border:0;background:var(--green);color:#fff;padding:12px 19px;border-radius:10px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;font-weight:bold;justify-content:center}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.btn:hover{filter:brightness(.95)}.actions{display:flex;gap:10px;flex-wrap:wrap}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:12px;min-width:0}.card p{font-size:14px}.grid2,.grid3,.grid4{display:grid;gap:14px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e6f1ed;color:var(--green);font-size:24px;font-family:Arial,sans-serif}.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.num{font-size:clamp(28px,4vw,58px);line-height:1.15;color:var(--accent);font-weight:bold;font-family:Arial,Tahoma,sans-serif;letter-spacing:-1px}.mini{font-size:12px;color:var(--muted);line-height:1.8}.kicker{font-size:12px;font-weight:bold;color:var(--accent)}.cover-art{border-radius:28px;min-height:360px;position:relative;background:#e3efea;overflow:hidden;aspect-ratio:1.05;border:1px solid #d8e5dd}.cover-art svg{width:100%;height:100%;position:absolute;inset:0}.art-label{position:absolute;right:22px;top:22px;font-size:11px;color:#325a54;letter-spacing:1px;direction:ltr}.art-note{position:absolute;bottom:20px;right:22px;left:22px;display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#325a54;align-items:center}.legend{display:flex;align-items:center;gap:6px}.legend i{display:inline-block;border-radius:50%;width:8px;height:8px;background:var(--green)}.product{padding:28px;border-radius:22px;border:1px solid;position:relative;overflow:hidden;min-height:235px;justify-content:space-between}.product.power{background:#edf5fd;border-color:#d1e3f5;color:#185a99}.product.gas{background:#fff1e6;border-color:#f2d9c7;color:#9c451e}.product h3{font-size:clamp(26px,3vw,44px)}.product p{max-width:90%;color:inherit}.product .icon{background:#ffffffb3;color:inherit}.product button{align-self:flex-start;color:inherit;border:1px solid currentColor;background:transparent;border-radius:9px;padding:8px 13px;font-size:13px}.product .watermark{position:absolute;left:-10px;bottom:-50px;opacity:.055;font-size:250px;pointer-events:none;line-height:1}.power-slide{--accent:var(--blue);background:#f5f8fc}.gas-slide{--accent:var(--orange);background:#fdf8f2}.power-slide .icon{background:#e3effc;color:var(--blue)}.gas-slide .icon{background:#fae9dc;color:var(--orange)}.mock{border:1px solid #dce4e6;background:#fff;border-radius:20px;box-shadow:0 18px 48px #183c4110;overflow:hidden;direction:rtl}.mock-head{height:47px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f9fbfc;border-bottom:1px solid #e4e9ed;padding:0 17px;font-size:12px}.dots{display:flex;gap:5px;direction:ltr}.dots span{width:7px;height:7px;border-radius:50%;background:#cdd8da}.mock-body{padding:20px;display:grid;gap:13px}.mock-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mock-stat{background:#f6f8f8;padding:12px;border-radius:10px;display:grid;gap:6px}.mock-stat b{font-size:22px;color:var(--accent)}.mock-stat span{font-size:11px;color:var(--muted)}.chart{display:flex;align-items:end;gap:9px;height:126px;border-bottom:1px solid var(--line);direction:ltr;padding:10px 5px 0}.chart i{flex:1;background:var(--accent);border-radius:5px 5px 0 0;opacity:.72;min-width:8px}.chart i:nth-child(2n){opacity:.34}.mock-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.process{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:steps}.step{position:relative;min-height:155px;padding:20px 14px;border-radius:16px;border:1px solid var(--line);background:white;display:flex;flex-direction:column;gap:12px}.step:before{counter-increment:steps;content:"0" counter(steps);font-size:11px;letter-spacing:1px;font-weight:bold;color:var(--accent)}.step:not(:last-child):after{content:'←';position:absolute;left:-15px;top:50%;z-index:2;font-size:16px;color:var(--accent);background:var(--paper);border-radius:50%;width:19px;text-align:center}.step p{font-size:12px}.architecture{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:10px;align-items:stretch}.arch{display:grid;gap:9px}.arch>div{background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px;font-size:13px;line-height:1.6}.arch strong{display:block;margin-bottom:4px}.arch.core>div{background:#e1eee9;border-color:#bcd9cf;text-align:center}.arch-label{font-size:11px;color:var(--muted);font-weight:bold}.highlight{padding:20px 24px;border:1px solid #c6ddd3;background:#e9f2ed;border-radius:16px;display:flex;gap:20px;align-items:center;justify-content:space-between}.highlight p{font-size:14px}.calc{background:#fff;border-radius:20px;border:1px solid var(--line);padding:24px;display:grid;gap:18px}.field{display:grid;gap:9px}.field label{display:flex;justify-content:space-between;font-size:13px;gap:8px}.field output{font-weight:bold;color:var(--green)}input[type=range]{width:100%;accent-color:var(--green);direction:ltr}.result{display:grid;gap:15px;padding:22px;border-radius:20px;background:#e4f0e9;border:1px solid #c9e0d2}.result .num{font-size:clamp(30px,4.2vw,62px)}.result .grid2{gap:10px}.result .grid2>div{border-top:1px solid #bcd8ca;padding-top:12px}.result strong{display:block;font-size:22px;color:var(--green);margin:5px 0}.bar{height:14px;display:flex;overflow:hidden;border-radius:20px;background:#d4e4dc;direction:ltr}.bar div{height:100%;background:var(--green);transition:width .2s}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.timeline .card{border-top:3px solid #78a99b}.timeline .kicker{font-size:11px}.note{font-size:12px;line-height:1.8;color:var(--muted);padding-top:6px}.closing{background:#e5efea}.closing .wrap{align-items:center;text-align:center}.closing .lead{max-width:760px}.closing .eyebrow{justify-content:center}.closing .grid3{width:min(920px,100%);text-align:right}.closing .actions{justify-content:center}footer{height:var(--foot);position:fixed;inset:auto 0 0;background:#f7f8f5f5;border-top:1px solid var(--line);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;gap:15px}.progress{position:absolute;top:-1px;right:0;height:3px;background:var(--green);transition:width .35s}.foot-left,.foot-right{display:flex;align-items:center;gap:10px}.navbtn{border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);width:38px;height:36px;font-size:19px;line-height:1}.navbtn:disabled{opacity:.3;cursor:default}.counter{direction:ltr;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;white-space:nowrap}.page-title{font-size:12px;color:var(--muted)}.foot-hint{font-size:11px;color:var(--muted)}.overview{position:fixed;inset:0;background:#142e3380;z-index:40;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}.overview.open{display:flex}.overview-panel{background:var(--paper);border-radius:20px;padding:25px;width:min(850px,100%);max-height:88vh;overflow:auto}.overview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.overview-grid button{border:1px solid var(--line);background:white;border-radius:12px;text-align:right;padding:18px;color:var(--ink);display:grid;gap:9px;min-height:93px}.overview-grid button.current{border:2px solid var(--green);background:#e8f1ed}.overview-grid b{color:var(--green);font-size:11px}.overview-grid span{font-size:13px}.read-mode{overflow:auto}.read-mode main{position:static;margin-top:var(--nav);margin-bottom:var(--foot);overflow:visible}.read-mode .slide{display:block;position:relative;min-height:calc(100vh - var(--nav) - var(--foot));border-bottom:1px solid var(--line);overflow:visible}.read-mode .wrap{min-height:calc(100vh - var(--nav) - var(--foot))}.read-mode .slide.active{animation:none}.read-mode .foot-hint{display:none}
-@media(max-width:900px){.nav{display:none}.wrap{padding:28px 5vw}.split{gap:22px}.cover-art{min-height:280px}.grid4{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(3,1fr)}.step:not(:last-child):after{display:none}.architecture{gap:7px}.arch>div{padding:10px}.brand{font-size:14px}.brand small{font-size:8px}}
-@media(max-width:650px){:root{--nav:62px;--foot:58px}.brand svg{width:31px;height:31px}.brand{font-size:12px;gap:5px}.tools button{padding:7px 8px;font-size:11px}.tools #full{display:none}.split,.grid2,.grid3,.timeline,.architecture{grid-template-columns:1fr}.wrap{justify-content:flex-start;padding:23px 5vw;gap:20px}.slide .wrap{min-height:100%}h1{letter-spacing:-1px;font-size:38px}h2{font-size:30px}.cover-art{aspect-ratio:1.4;min-height:220px}.card{padding:16px;gap:8px}.grid4{gap:9px}.grid4 .card p{font-size:12px}.process{grid-template-columns:repeat(2,1fr)}.step{min-height:125px}.foot-hint{display:none}.page-title{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.overview-grid{grid-template-columns:repeat(2,1fr)}.highlight{flex-direction:column;align-items:flex-start}.product{min-height:205px}.result .grid2{grid-template-columns:1fr 1fr}.closing .wrap{text-align:right;align-items:stretch}.closing .eyebrow{justify-content:flex-start}.closing .actions{justify-content:flex-start}.read-mode .slide{min-height:0}.read-mode .wrap{min-height:0}.mock-body{padding:14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{body{overflow:visible}header,footer,.overview,.actions{display:none!important}main{position:static;overflow:visible}.slide{position:relative;display:block!important;min-height:100vh;break-after:page;overflow:visible}.wrap{min-height:95vh;padding:25px}.cover-art{min-height:0}.slide.active{animation:none}@page{size:landscape;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body>
-<header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#086b60"/><path d="M6 33 23 10 42 33H6Z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/><path d="m15 22 8 5 8-6M23 10v17" stroke="#b9e3c9" stroke-width="2" fill="none"/><circle cx="23" cy="10" r="2.5" fill="#e5c777"/></svg><div>دماوند <small>DAMAVAND TECHNOLOGY</small></div></div><nav class="nav" aria-label="بخش‌های ارائه"><button data-jump="0" data-group="0">آغاز</button><button data-jump="1" data-group="1">شرکت و سوابق</button><button data-jump="3" data-group="2">راهکارهای انرژی</button><button data-jump="7" data-group="3">مدل همکاری</button></nav><div class="tools"><button id="mode" title="تغییر حالت مطالعه">حالت مطالعه</button><button id="full" title="تمام صفحه">⛶ تمام‌صفحه</button><button id="overviewBtn" title="فهرست اسلایدها">▦ فهرست</button></div></header>
-<main id="deck">
-<section class="slide active" data-title="فناوری در خدمت آینده انرژی" data-group="0"><div class="wrap split"><div class="textstack"><div class="eyebrow">معرفی شرکت و سبد راهکارها</div><div class="en">CORPORATE PRESENTATION / 01</div><h1>فناوری در خدمت<br><span class="accent">آینده انرژی</span></h1><p class="lead">شرکت دانش‌بنیان پیشتازان پردازش هوشمند دماوند</p><p class="tagline">طراحی و توسعه راهکارهای دیجیتال برای سازمان‌ها، صنایع و مدیریت هوشمند مصرف انرژی</p><div class="pills"><span class="pill">فناوری و نرم‌افزار</span><span class="pill">داده و هوش مصنوعی</span><span class="pill">برق و گاز</span></div><div class="actions"><button class="btn" data-next>شروع ارائه ←</button><button class="btn secondary" data-jump="3">مشاهده محصولات</button></div><span class="mini">نسخه مفهومی ۰.۱ · ویژه ارائه مدیریتی</span></div><div class="cover-art"><div class="art-label">CONNECTED ENERGY / DAMAVAND</div><svg viewBox="0 0 600 570" role="img" aria-label="تصویر مفهومی کوه دماوند و شبکه انرژی"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1f7ef"/><stop offset="1" stop-color="#cfe5d9"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3cbb9"/><stop offset="1" stop-color="#527f74"/></linearGradient><pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#538c7d" opacity=".19"/></pattern></defs><rect width="600" height="570" fill="url(#sky)"/><rect width="600" height="570" fill="url(#dots)"/><circle cx="309" cy="227" r="172" fill="none" stroke="#89b6a4" stroke-dasharray="4 10"/><circle cx="309" cy="227" r="203" fill="none" stroke="#a2c9b7" opacity=".5"/><path d="M0 370 116 234 192 301 308 83 431 298 482 246 600 383V570H0Z" fill="url(#hill)"/><path d="m192 301 116-218 123 215-70-58-39 6-33-29-38 43z" fill="#eaf4ed"/><path d="M0 426 116 348 192 370 300 289 400 371 482 330 600 419V570H0Z" fill="#477d72" opacity=".7"/><path d="M0 490 106 441 200 483 308 399 418 471 520 430 600 465V570H0Z" fill="#24564f" opacity=".83"/><g stroke="#e5f5e8" fill="none" stroke-width="1.5" opacity=".8"><path d="M75 417 160 323 308 83 428 329 528 407" stroke-dasharray="5 6"/><path d="M75 417 216 453 308 365 428 329 528 407M160 323 308 365 428 329M216 453 428 329"/></g><g fill="#f9fcf2" stroke="#6da395" stroke-width="2"><circle cx="75" cy="417" r="7"/><circle cx="160" cy="323" r="6"/><circle cx="308" cy="83" r="6"/><circle cx="216" cy="453" r="7"/><circle cx="308" cy="365" r="9"/><circle cx="428" cy="329" r="7"/><circle cx="528" cy="407" r="7"/></g><g transform="translate(47 380)"><rect width="64" height="60" rx="15" fill="#f5faff" stroke="#c2dbeb"/><path d="m35 10-18 23h14l-4 16 20-25H32Z" fill="#1764b2"/></g><g transform="translate(496 372)"><rect width="64" height="60" rx="15" fill="#fff3e5" stroke="#edcead"/><path d="M32 10c3 13 18 19 15 29-2 9-10 13-16 13-13 0-19-10-15-21 2-5 5-8 8-13-1 9 4 12 5 11 3-5 4-11 3-19Z" fill="#bc642b"/></g></svg><div class="art-note"><span style="color:white">شبکه‌ای از داده، فناوری و انرژی</span><span style="color:white">ILLUSTRATION 01</span></div></div></div></section>
-<section class="slide" data-title="معرفی شرکت" data-group="1"><div class="wrap"><div class="eyebrow">۰۱ / درباره دماوند</div><h2>از توسعه فناوری تا <span class="accent">حل مسائل سازمانی</span></h2><p class="lead">رویکرد پیشنهادی شرکت: توسعه پلتفرم‌های مقیاس‌پذیر و تبدیل داده‌های عملیاتی به ابزار تصمیم‌گیری.</p><div class="grid3"><article class="card"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8h10M7 12h6"/></svg></span><h3>پلتفرم‌های نرم‌افزاری</h3><p>طراحی سامانه‌های سازمانی، پنل‌های تحت وب و گردش کار دیجیتال.</p></article><article class="card"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3m4 4 3 3m0-10-3 3m-4 4-3 3"/></svg></span><h3>داده و هوشمندسازی</h3><p>پردازش داده، تحلیل عملکرد، اتوماسیون و داشبوردهای مدیریتی.</p></article><article class="card"><span class="icon"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-8z"/></svg></span><h3>فناوری انرژی</h3><p>توسعه راهکارهای مدیریت مصرف برق و گاز با محوریت مشارکت مشترکین.</p></article></div><div class="highlight"><div><h3>وجه تمایز موردنظر</h3><p>یکپارچه‌سازی نرم‌افزار، فرایند اجرایی، تحلیل داده و گزارش‌دهی در یک راهکار.</p></div><span class="en">TECHNOLOGY × OPERATIONS</span></div><p class="note">شرح حوزه‌ها برای نسخه اولیه تدوین شده؛ اطلاعات رسمی ثبتی و دامنه گواهی دانش‌بنیان در نسخه نهایی درج می‌شود.</p></div></section>
-<section class="slide" data-title="مسیر توسعه و سوابق" data-group="1"><div class="wrap"><div class="eyebrow">۰۲ / مسیر توسعه</div><h2>مسیر شکل‌گیری <span class="accent">توانمندی‌های دماوند</span></h2><p class="lead">سه محور برای روایت سوابق شرکت؛ از پلتفرم‌های سازمانی تا محصولات تخصصی انرژی.</p><div class="timeline"><article class="card"><div class="kicker">محور ۰۱ · زیرساخت</div><span class="num">01</span><h3>توسعه سامانه‌های سازمانی</h3><p>تجربه طراحی، توسعه و نگهداری پلتفرم‌های دیجیتال و ارائه خدمات نرم‌افزاری.</p><span class="mini">نمونه پروژه پیشنهادی: فراروم؛ انتساب و جزئیات نیازمند مستندات.</span></article><article class="card"><div class="kicker">محور ۰۲ · داده</div><span class="num">02</span><h3>تحلیل و هوشمندسازی</h3><p>توسعه قابلیت‌های گزارش‌گیری، پایش عملکرد و اتوماسیون فرایندهای داده‌محور.</p><span class="mini">محل درج نمونه‌کارها و دستاوردهای تأییدشده.</span></article><article class="card"><div class="kicker">محور ۰۳ · انرژی</div><span class="num">03</span><h3>راهکارهای تخصصی انرژی</h3><p>معرفی دو محصول با برق ما و با گرمای ما در حوزه مدیریت مصرف.</p><span class="mini">محل درج تاریخ عرضه، قراردادها و پروژه‌های اجرایی.</span></article></div><p class="note">این صفحه عمداً فاقد سال تأسیس، آمار کاربران، لوگوی مشتریان و ادعای اجرای پروژه است تا پس از دریافت مستندات تکمیل شود.</p></div></section>
-<section class="slide" data-title="دو محصول، یک رویکرد" data-group="2"><div class="wrap"><div class="eyebrow">۰۳ / سبد محصولات</div><h2>دو محصول، <span class="accent">یک رویکرد مشترک</span></h2><p class="lead">مدیریت تقاضا با مشارکت مصرف‌کننده، پایش داده و ایجاد انگیزه برای مصرف بهینه.</p><div class="grid2"><article class="card product power"><span class="watermark">ϟ</span><div class="icon"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-8z"/></svg></div><h3>با برق ما</h3><p>راهکار پیشنهادی برای مدیریت مصرف برق، مشارکت مشترکین و مدیریت بار در زمان‌های اوج.</p><button data-jump="4">معرفی محصول ←</button></article><article class="card product gas"><span class="watermark">♨</span><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2c1 5 6 7 7 12a7 7 0 1 1-14 0c0-3 2-5 4-7-1 4 2 5 2 5 2-3 2-6 1-10z"/></svg></div><h3>با گرمای ما</h3><p>راهکار مدیریت هوشمند مصرف گاز خانگی با تمرکز بر صرفه‌جویی، پایش و مشوق‌های مصرف.</p><button data-jump="5">معرفی محصول ←</button></article></div><div class="highlight"><h3>زیرساخت مشترک</h3><p>ثبت‌نام و احراز هویت · پرونده انرژی · تحلیل مصرف · گزارش‌دهی و صحه‌گذاری</p></div></div></section>
-<section class="slide power-slide" data-title="با برق ما" data-group="2"><div class="wrap split"><div class="textstack"><div class="eyebrow">۰۴ / راهکار برق</div><div class="en">ELECTRICITY DEMAND MANAGEMENT</div><h2><span class="accent">با برق ما</span><br>مدیریت هوشمند مصرف برق</h2><p class="lead">راهکاری برای طراحی برنامه‌های مدیریت سمت تقاضا و مشارکت فعال مشترکین در بهینه‌سازی مصرف.</p><div class="grid2"><article class="card"><h3>پایش مصرف</h3><p>مشاهده الگوی مصرف و شناسایی فرصت‌های کاهش بار.</p></article><article class="card"><h3>مدیریت اوج بار</h3><p>طراحی برنامه‌های مشارکت در زمان‌های هدف.</p></article><article class="card"><h3>مشوق مشترکین</h3><p>مدل پیشنهادی پاداش بر پایه عملکرد قابل اندازه‌گیری.</p></article><article class="card"><h3>داشبورد سازمانی</h3><p>گزارش مشارکت و نتایج برای مدیران.</p></article></div><span class="mini">قابلیت‌های معرفی‌شده در این اسلاید پیشنهادی‌اند؛ وضعیت عملیاتی باید تأیید شود.</span></div><div class="mock"><div class="mock-head"><b>با برق ما / نمای مدیریتی</b><div class="dots"><span></span><span></span><span></span></div></div><div class="mock-body"><span class="kicker">پایش برنامه مدیریت بار</span><div class="mock-stats"><div class="mock-stat"><span>مشترکین نمونه</span><b>۱٬۲۵۰</b></div><div class="mock-stat"><span>کاهش بار فرضی</span><b>۱۲٪</b></div></div><span class="mini">الگوی مصرف نمونه در بازه‌های زمانی</span><div class="chart" aria-label="نمودار نمایشی مصرف"><i style="height:25%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:95%"></i><i style="height:79%"></i><i style="height:63%"></i><i style="height:45%"></i><i style="height:34%"></i><i style="height:28%"></i></div><div class="mock-caption"><span>۲۴:۰۰</span><span>۱۲:۰۰</span><span>۰۰:۰۰</span></div><div class="note">نمای مفهومی داشبورد · تمامی اعداد ساختگی و صرفاً برای نمایش رابط هستند.</div></div></div></div></section>
-<section class="slide gas-slide" data-title="با گرمای ما" data-group="2"><div class="wrap split"><div class="textstack"><div class="eyebrow">۰۵ / راهکار گاز</div><div class="en">RESIDENTIAL GAS EFFICIENCY</div><h2><span class="accent">با گرمای ما</span><br>مدیریت هوشمند مصرف گاز خانگی</h2><p class="lead">پلتفرم پیشنهادی پشتیبان اجرای طرح‌های کاروری گاز نوع دو، با محوریت مشارکت خانوار و کاهش مصرف.</p><div class="grid2"><article class="card"><h3>پرونده مشترک</h3><p>ثبت اطلاعات اشتراک و احراز هویت.</p></article><article class="card"><h3>ثبت قرائت</h3><p>دریافت عدد و تصویر کنتور و بررسی مغایرت.</p></article><article class="card"><h3>محاسبه صرفه‌جویی</h3><p>مقایسه مصرف با خط مبنا و تعدیلات معتبر.</p></article><article class="card"><h3>پاداش و گزارش</h3><p>صحه‌گذاری، مشوق و گزارش مدیریتی.</p></article></div><div class="actions"><a class="btn secondary" href="https://bagarmayema.ir/" target="_blank" rel="noopener noreferrer">مشاهده وب‌سایت محصول ↗</a></div></div><div class="mock"><div class="mock-head"><b>با گرمای ما / نمای مشترک</b><div class="dots"><span></span><span></span><span></span></div></div><div class="mock-body"><span class="kicker">وضعیت پرونده انرژی</span><div class="mock-stats"><div class="mock-stat"><span>خط مبنای فرضی</span><b>۳۰۰ <small>م³</small></b></div><div class="mock-stat"><span>مصرف فرضی</span><b>۲۵۵ <small>م³</small></b></div></div><div style="padding:18px;background:#fff4e9;border-radius:12px;display:grid;gap:10px"><span class="mini">صرفه‌جویی نمونه</span><b style="color:#b95420;font-size:37px">۱۵٪</b><div class="bar" style="background:#f1ddcb"><div style="width:15%;background:#b95420"></div></div><span class="mini">۴۵ مترمکعب نسبت به خط مبنای فرضی</span></div><div class="grid2"><div class="mock-stat"><span>ثبت کنتور</span><b style="font-size:14px">عدد + تصویر</b></div><div class="mock-stat"><span>وضعیت نمونه</span><b style="font-size:14px">در انتظار بررسی</b></div></div><div class="note">نمای مفهومی رابط، نه تصویر سامانه عملیاتی. اعداد صرفاً مثال هستند.</div></div></div></div></section>
-<section class="slide" data-title="چرخه مدیریت انرژی" data-group="2"><div class="wrap"><div class="eyebrow">۰۶ / مدل عملیاتی</div><h2>از ثبت‌نام تا <span class="accent">صرفه‌جویی قابل سنجش</span></h2><p class="lead">چرخه پیشنهادی مشترک بین محصولات؛ مبتنی بر داده و مشارکت مصرف‌کننده.</p><div class="process"><article class="step"><h3>جذب و ثبت‌نام</h3><p>معرفی طرح و احراز هویت مشترکین</p></article><article class="step"><h3>خط مبنا</h3><p>جمع‌آوری سابقه و تعیین مصرف مرجع</p></article><article class="step"><h3>مداخله</h3><p>آموزش، اطلاع‌رسانی و توصیه‌های مصرف</p></article><article class="step"><h3>صحه‌گذاری</h3><p>کنترل کیفیت داده و محاسبه عملکرد</p></article><article class="step"><h3>مشوق و گزارش</h3><p>ارزیابی نتایج و گزارش به ذی‌نفعان</p></article></div><div class="highlight"><div><h3>اصل کلیدی: نتیجه قابل ردیابی</h3><p>هر ادعای صرفه‌جویی به داده معتبر، روش محاسبه و فرایند صحه‌گذاری وابسته است.</p></div><span class="en">MEASURE / VERIFY / IMPROVE</span></div></div></section>
-<section class="slide" data-title="زیرساخت دیجیتال" data-group="3"><div class="wrap"><div class="eyebrow">۰۷ / معماری مفهومی</div><h2>یکپارچگی بین <span class="accent">مشترک، عملیات و مدیریت</span></h2><p class="lead">معماری پیشنهادی برای استقرار سازمانی و توسعه تدریجی سرویس‌ها.</p><div class="architecture"><div class="arch"><span class="arch-label">نقاط ارتباطی</span><div><strong>مشترکین</strong>وب‌اپ و اطلاع‌رسانی</div><div><strong>اپراتور و کارشناسان</strong>کارتابل و گردش کار</div><div><strong>منابع داده</strong>اطلاعات کنتور و سوابق مصرف</div></div><div class="arch core"><span class="arch-label">هسته پلتفرم</span><div><strong>هویت و دسترسی</strong>تفکیک نقش و احراز هویت</div><div><strong>موتور تحلیل مصرف</strong>خط مبنا، قواعد و کنترل کیفیت</div><div><strong>گردش کار اجرایی</strong>مدیریت پرونده و صحه‌گذاری</div></div><div class="arch"><span class="arch-label">خروجی‌ها</span><div><strong>داشبورد مدیریتی</strong>شاخص‌ها و روند عملکرد</div><div><strong>گزارش‌های اجرایی</strong>گزارش مشارکت و صرفه‌جویی</div><div><strong>یکپارچه‌سازی</strong>API و تبادل داده مجاز</div></div></div><p class="note">معماری هدف برای بحث فنی است، نه تأیید استقرار تمامی اجزا.</p></div></section>
-<section class="slide" data-title="شبیه‌ساز صرفه‌جویی" data-group="3"><div class="wrap"><div class="eyebrow">۰۸ / ابزار تعاملی</div><h2>اثر یک برنامه <span class="accent">صرفه‌جویی خانگی</span></h2><p class="lead">یک سناریوی فرضی گاز؛ پارامترها را در جلسه تغییر دهید تا اثر مشارکت را ببینید.</p><div class="grid2"><div class="calc"><div class="field"><label for="households">جامعه هدف <output id="oH"></output></label><input id="households" type="range" min="1000" max="30000" step="500" value="15000"></div><div class="field"><label for="participation">نرخ مشارکت <output id="oP"></output></label><input id="participation" type="range" min="0" max="100" step="5" value="20"></div><div class="field"><label for="baseline">خط مبنای ماهانه هر خانوار <output id="oB"></output></label><input id="baseline" type="range" min="50" max="600" step="10" value="300"></div><div class="field"><label for="saving">نرخ کاهش مصرف فرضی <output id="oS"></output></label><input id="saving" type="range" min="0" max="30" step="1" value="10"></div></div><div class="result" aria-live="polite"><span class="kicker">صرفه‌جویی ماهانه برآوردی</span><div><div class="num" id="total">۹۰٬۰۰۰</div><span>مترمکعب گاز در ماه</span></div><div class="grid2"><div><span class="mini">خانوار مشارکت‌کننده</span><strong id="joined"></strong></div><div><span class="mini">صرفه‌جویی هر خانوار</span><strong id="each"></strong></div></div><div class="bar"><div id="savebar"></div></div><span class="mini" id="share"></span></div></div><p class="note">فرمول: تعداد خانوار × نرخ مشارکت × مصرف مبنا × نرخ کاهش. این محاسبه صرفاً سناریوی نظری است؛ نتیجه واقعی به شرایط اقلیمی، داده‌های معتبر و روش صحه‌گذاری بستگی دارد.</p></div></section>
-<section class="slide" data-title="پیشنهاد همکاری سازمانی" data-group="3"><div class="wrap"><div class="eyebrow">۰۹ / پیشنهاد همکاری</div><h2>اجرای پایلوت، <span class="accent">سپس توسعه مقیاس</span></h2><p class="lead">پیشنهاد برای هلدینگ‌ها و صنایع: یک برنامه داوطلبانه مدیریت مصرف برای خانوار کارکنان.</p><div class="grid3"><article class="card"><span class="kicker">جامعه هدف فرضی</span><span class="num">۱۵٬۰۰۰</span><h3>اشتراک خانگی</h3><p>تعریف جامعه هدف و طراحی مسیر مشارکت کارکنان.</p></article><article class="card"><span class="kicker">مرحله اول پیشنهادی</span><span class="num">۳٬۰۰۰</span><h3>ثبت‌نام هدف‌گذاری‌شده</h3><p>شروع محدود برای ارزیابی تجربه کاربر و کیفیت داده.</p></article><article class="card"><span class="kicker">معیار عبور از پایلوت</span><span class="num">KPI</span><h3>اندازه‌گیری عملکرد</h3><p>نرخ مشارکت، کیفیت داده، صرفه‌جویی معتبر و رضایت.</p></article></div><div class="highlight"><div><h3>گام بعدی</h3><p>تعیین جامعه هدف، توافق بر روش ارزیابی، تعریف مسئولیت‌ها و برنامه اجرای پایلوت.</p></div><button class="btn secondary" data-jump="8">بازگشت به شبیه‌ساز</button></div><span class="note">اعداد ۱۵ هزار و ۳ هزار، اهداف پیشنهادی برای یک پایلوت نمونه‌اند و به معنی قرارداد منعقدشده یا ثبت‌نام انجام‌شده نیستند.</span></div></section>
-<section class="slide closing" data-title="جمع‌بندی و مسیر همکاری" data-group="3"><div class="wrap"><div class="eyebrow">۱۰ / جمع‌بندی</div><div class="en">LET'S BUILD THE FUTURE OF ENERGY</div><h1>انرژی کمتر مصرف کنیم؛<br><span class="accent">هوشمندانه‌تر عمل کنیم.</span></h1><p class="lead">دماوند؛ توسعه فناوری برای سازمان‌ها و راهکارهای مدیریت انرژی با محوریت داده، مشارکت و نتیجه قابل سنجش.</p><div class="grid3"><div class="card"><span class="kicker">۰۱</span><h3>همفکری و تعریف مسئله</h3><p>شناخت نیاز و داده‌های در دسترس.</p></div><div class="card"><span class="kicker">۰۲</span><h3>طراحی پایلوت</h3><p>تعیین دامنه، شاخص‌ها و مسئولیت‌ها.</p></div><div class="card"><span class="kicker">۰۳</span><h3>ارزیابی و توسعه</h3><p>تصمیم‌گیری بر اساس نتایج صحه‌گذاری‌شده.</p></div></div><div class="actions"><button class="btn" data-jump="0">بازگشت به ابتدا</button><button class="btn secondary" id="print">چاپ / PDF</button></div><span class="mini">شرکت دانش‌بنیان پیشتازان پردازش هوشمند دماوند · نسخه اولیه برای بازبینی محتوا و طراحی</span></div></section>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b20">
+<meta name="description" content="پیشتازان پردازش هوشمند دماوند؛ توسعه راهکارهای دیجیتال، داده‌محور و هوشمند برای مدیریت مصرف برق و گاز.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دماوند | فناوری در خدمت آینده انرژی">
+<meta property="og:description" content="راهکارهای دیجیتال برای مدیریت هوشمند انرژی؛ از داده تا تصمیم.">
+<link rel="preload" href="../assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+<title>دماوند | فناوری در خدمت آینده انرژی</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="دماوند، صفحه اصلی">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="نشان دماوند">
+        <rect width="48" height="48" rx="15" fill="#0c7467"/>
+        <path d="M7 34 23.5 9 41 34H7Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="m15 22 8.5 5.5L32 21M23.5 9v18.5" fill="none" stroke="#9ce7cf" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="23.5" cy="9" r="2.5" fill="#f4c77a"/>
+      </svg>
+      <span class="brand-name">دماوند<small>DAMAVAND TECHNOLOGY</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="ناوبری اصلی">
+      <a href="#about">درباره دماوند</a>
+      <a href="#solutions">راهکارها</a>
+      <a href="#electricity">با برق ما</a>
+      <a href="#gas">با گرمای ما</a>
+      <a href="#process">مدل اجرا</a>
+      <a href="#calculator">شبیه‌ساز</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="#cooperation">تعریف همکاری <span aria-hidden="true">←</span></a>
+      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-controls="main-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="en">ENERGY INTELLIGENCE</span><span>فناوری، داده و عملیات</span></div>
+      <h1>فناوری در خدمت<br><span>آینده هوشمند انرژی</span></h1>
+      <p class="hero-lead">از طراحی پلتفرم‌های دیجیتال تا مدیریت هوشمند مصرف برق و گاز؛ راهکارهایی برای تبدیل داده‌های عملیاتی به تصمیم‌های دقیق‌تر و نتایج قابل سنجش.</p>
+      <div class="hero-company">پیشتازان پردازش هوشمند دماوند</div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#solutions">کشف راهکارها <span aria-hidden="true">←</span></a>
+        <a class="btn btn-ghost" href="#cooperation">بررسی مدل همکاری</a>
+      </div>
+      <div class="hero-tags"><span>پلتفرم‌های سازمانی</span><span>داده و هوشمندسازی</span><span>مدیریت انرژی</span></div>
+      <p class="hero-note">رویکرد ما: فناوری کاربردی، فرایند شفاف و عملکرد قابل ارزیابی.</p>
+    </div>
+    <div class="hero-art" aria-label="تصویر مفهومی شبکه هوشمند انرژی">
+      <div class="hero-orbit"></div>
+      <div class="hero-art-card">
+        <div class="hero-art-label">CONNECTED ENERGY / DAMAVAND</div>
+        <svg viewBox="0 0 560 540" role="img" aria-label="کوهستان و شبکه داده و انرژی">
+          <defs>
+            <linearGradient id="mountain" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9be2c9"/><stop offset="1" stop-color="#2b8174"/></linearGradient>
+            <linearGradient id="mountain2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a9a88"/><stop offset="1" stop-color="#173e42"/></linearGradient>
+            <radialGradient id="sun"><stop stop-color="#b9f5d9" stop-opacity=".75"/><stop offset="1" stop-color="#6cddbb" stop-opacity="0"/></radialGradient>
+            <pattern id="grid-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9de2c9" opacity=".22"/></pattern>
+          </defs>
+          <circle cx="292" cy="220" r="150" fill="url(#sun)"/>
+          <rect x="0" y="0" width="560" height="540" fill="url(#grid-dots)"/>
+          <g opacity=".5" fill="none" stroke="#68c9a9" stroke-width="1.2">
+            <path d="M52 380 148 300 238 332 328 250 418 287 510 204"/>
+            <path d="M42 420 135 366 224 385 320 325 415 345 518 290" stroke-dasharray="4 8"/>
+            <circle cx="148" cy="300" r="5" fill="#8be6c7"/><circle cx="328" cy="250" r="5" fill="#8be6c7"/><circle cx="510" cy="204" r="5" fill="#8be6c7"/>
+          </g>
+          <path d="M30 432 137 322 204 355 304 180 382 279 429 248 535 427Z" fill="url(#mountain2)" opacity=".7"/>
+          <path d="m123 425 181-274 67 98-28-12-20 10-19-24-20 11-20-10-19 30-22-5-17 34-25-4-23 36-24-2Z" fill="url(#mountain)"/>
+          <path d="m268 204 36-53 67 98-28-12-20 10-19-24-20 11Z" fill="#d8f2e5" opacity=".85"/>
+          <path d="M0 432 Q115 392 212 420 T400 405 T560 425V540H0Z" fill="#0d2a30"/>
+          <g fill="none" stroke="#75dfbd" stroke-width="1.7" opacity=".9">
+            <path d="M80 380 165 334 232 354 303 296 387 321 476 267" stroke-dasharray="5 6"/>
+            <path d="M165 334v-56m138 18v-76m84 101v-60m89-14v-54" opacity=".5"/>
+          </g>
+          <g fill="#9cebd0" stroke="#123d3c" stroke-width="3">
+            <circle cx="165" cy="334" r="7"/><circle cx="303" cy="296" r="7"/><circle cx="387" cy="321" r="7"/><circle cx="476" cy="267" r="7"/>
+          </g>
+          <g fill="#c2f6df" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.4">
+            <text x="135" y="260">DATA</text><text x="278" y="210">ENERGY</text><text x="450" y="193">INSIGHT</text>
+          </g>
+          <g transform="translate(55 455)" opacity=".9">
+            <rect width="95" height="42" rx="10" fill="#1a4648" stroke="#548c7e"/>
+            <path d="M15 23h10l6-10 8 18 7-12h10" stroke="#74dfbd" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="67" y="25" fill="#d6eee3" font-size="8" font-family="Arial">SMART GRID</text>
+          </g>
+          <g transform="translate(389 440)" opacity=".9">
+            <rect width="115" height="42" rx="10" fill="#1a4648" stroke="#548c7e"/>
+            <circle cx="18" cy="21" r="5" fill="#72dfbd"/><path d="M18 12v-4m0 26v-4m-9-9H5m26 0h-4" stroke="#72dfbd" stroke-width="1.5"/>
+            <text x="43" y="25" fill="#d6eee3" font-size="8" font-family="Arial">INTELLIGENCE</text>
+          </g>
+        </svg>
+        <div class="hero-art-bottom"><span>از داده تا تصمیم</span><span class="signal"><i></i> CONNECTED SYSTEMS</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="container hero-bottom-inner">
+      <div class="hero-proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>پلتفرم‌های نرم‌افزاری و سازمانی</div>
+      <div class="hero-proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18V6m0 12h16M8 15l3-4 3 2 5-7"/></svg>تحلیل داده و پایش عملکرد</div>
+      <div class="hero-proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>مدیریت هوشمند مصرف انرژی</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">۰۱ / درباره دماوند</div><h2>از توسعه فناوری تا حل <span>مسئله‌های واقعی</span></h2></div>
+      <p>ما فناوری را زمانی ارزشمند می‌دانیم که به بهبود فرایند، شفافیت داده و تصمیم‌گیری بهتر در محیط واقعی منجر شود.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-panel reveal">
+        <h3>یک نگاه یکپارچه به فناوری، عملیات و انرژی</h3>
+        <p>پیشتازان پردازش هوشمند دماوند بر طراحی و توسعه راهکارهای دیجیتال متمرکز است؛ راهکارهایی که سامانه، گردش کار، داده و گزارش مدیریتی را در یک مسیر منسجم کنار هم قرار می‌دهند. تمرکز بر مقیاس‌پذیری، تجربه کاربری و قابلیت ارزیابی، از اصول طراحی این راهکارهاست.</p>
+      </div>
+      <div class="about-points">
+        <article class="about-point reveal delay-1">
+          <span class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h5M8 16h8"/></svg></span>
+          <div><h4>پلتفرم‌های نرم‌افزاری</h4><p>سامانه‌های سازمانی، پنل‌های تحت وب و گردش کار دیجیتال.</p></div>
+        </article>
+        <article class="about-point reveal delay-2">
+          <span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-7"/><circle cx="19" cy="5" r="1"/></svg></span>
+          <div><h4>داده و هوشمندسازی</h4><p>پایش، تحلیل عملکرد، اتوماسیون و داشبوردهای مدیریتی.</p></div>
+        </article>
+        <article class="about-point reveal delay-3">
+          <span class="icon-box"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span>
+          <div><h4>فناوری انرژی</h4><p>راهکارهای مدیریت مصرف برق و گاز با محوریت مشارکت مشترکین.</p></div>
+        </article>
+      </div>
+    </div>
+    <div class="capability-strip reveal">
+      <div><b>فناوری کاربردی</b><span>طراحی متناسب با مسئله و فرایند سازمان</span></div>
+      <div><b>داده قابل اتکا</b><span>پایش، کنترل کیفیت و گزارش‌پذیری</span></div>
+      <div><b>نتیجه قابل ارزیابی</b><span>تعریف شاخص و سنجش عملکرد</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section solutions" id="solutions">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">۰۲ / سبد راهکارها</div><h2>دو محصول؛ <span>یک منطق مشترک</span></h2></div>
+      <p>مدیریت تقاضا با مشارکت مصرف‌کننده، پایش داده و ایجاد انگیزه برای مصرف بهینه؛ در دو حوزه برق و گاز.</p>
+    </div>
+    <div class="product-grid">
+      <article class="product-card product-electric reveal">
+        <div class="product-top"><span class="product-symbol"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span class="product-code">01 / ELECTRICITY</span></div>
+        <div><h3>با برق ما</h3><p>چارچوبی برای مدیریت سمت تقاضا، مشارکت مشترکین و بهینه‌سازی مصرف برق در بازه‌های زمانی هدف.</p>
+          <div class="product-chips"><span>پایش مصرف</span><span>مدیریت اوج بار</span><span>مشوق عملکرد</span></div>
+          <a class="product-link" href="#electricity">شناخت راهکار برق <span aria-hidden="true">←</span></a>
+        </div>
+        <span class="product-watermark" aria-hidden="true">ϟ</span>
+      </article>
+      <article class="product-card product-gas reveal delay-1">
+        <div class="product-top"><span class="product-symbol"><svg viewBox="0 0 24 24"><path d="M12 22c4.4 0 7-3.2 7-7.2 0-3.2-1.7-5.4-4.6-8.8-.1 2.7-1.3 4-2.2 4.6C11.9 7.5 9.8 4.6 8 2 8 7 5 10.3 5 14.8 5 19 7.8 22 12 22Z"/><path d="M12 22c-1.8-1.2-2.7-2.7-2.7-4.4 0-1.6.8-2.9 2.3-4.4.2 1.5 1 2.2 1.7 2.7 1.2 1 1.4 2 1.4 3.1 0 1.3-.9 2.4-2.7 3Z"/></svg></span><span class="product-code">02 / NATURAL GAS</span></div>
+        <div><h3>با گرمای ما</h3><p>راهکار مدیریت هوشمند مصرف گاز خانگی با تمرکز بر مشارکت خانوار، پایش، محاسبه صرفه‌جویی و مشوق.</p>
+          <div class="product-chips"><span>پرونده مشترک</span><span>ثبت قرائت</span><span>صرفه‌جویی معتبر</span></div>
+          <a class="product-link" href="#gas">شناخت راهکار گاز <span aria-hidden="true">←</span></a>
+        </div>
+        <span class="product-watermark" aria-hidden="true">⌁</span>
+      </article>
+    </div>
+    <div class="shared-platform reveal">
+      <div><b>زیرساخت مشترک دو محصول</b><p>یک هسته داده‌محور برای مدیریت چرخه مشارکت و ارزیابی عملکرد.</p></div>
+      <div class="shared-items"><span>ثبت‌نام و احراز هویت</span><span>پرونده انرژی</span><span>تحلیل مصرف</span><span>گزارش و صحه‌گذاری</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section electricity" id="electricity">
+  <div class="container detail-grid">
+    <div class="detail-copy reveal">
+      <div class="eyebrow">۰۳ / راهکار برق <span class="en">ELECTRICITY DEMAND MANAGEMENT</span></div>
+      <h2>با برق ما؛<br><span>مدیریت هوشمند مصرف برق</span></h2>
+      <p>چارچوبی برای طراحی برنامه‌های مدیریت سمت تقاضا و مشارکت فعال مشترکین در بهینه‌سازی مصرف؛ با تمرکز بر مشاهده الگو، مدیریت اوج بار و گزارش عملکرد.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-7"/></svg></span><div><b>پایش مصرف</b><small>مشاهده الگوی مصرف و فرصت‌های کاهش بار.</small></div></div>
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M8 14l3-4 3 2 4-6"/></svg></span><div><b>مدیریت اوج بار</b><small>برنامه‌ریزی مشارکت در بازه‌های زمانی هدف.</small></div></div>
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7M5 7l7-4 7 4"/></svg></span><div><b>مشوق مشترکین</b><small>مدل پاداش بر پایه عملکرد قابل اندازه‌گیری.</small></div></div>
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-3m5 3V8m5 7v-5"/></svg></span><div><b>داشبورد سازمانی</b><small>نمایش مشارکت و نتایج برای مدیران.</small></div></div>
+      </div>
+    </div>
+    <div class="detail-visual reveal delay-1">
+      <div class="dashboard">
+        <div class="dash-top"><div class="dash-brand"><i></i> با برق ما <span class="dash-label">/ پنل مدیریت بار</span></div><span class="dash-label">DEMO VIEW</span></div>
+        <div class="dash-content">
+          <div class="dash-tile"><span>وضعیت برنامه</span><b>ACTIVE</b><small>نمای مفهومی</small></div>
+          <div class="dash-tile"><span>پایش و تحلیل</span><b>LIVE DATA</b><small>نمونه رابط کاربری</small></div>
+          <div class="dash-chart">
+            <div class="dash-chart-head"><span>الگوی مصرف در بازه‌های زمانی</span><span>نمایش شماتیک</span></div>
+            <svg viewBox="0 0 480 150" preserveAspectRatio="none" role="img" aria-label="نمودار شماتیک الگوی مصرف">
+              <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#57d7b6" stop-opacity=".35"/><stop offset="1" stop-color="#57d7b6" stop-opacity="0"/></linearGradient></defs>
+              <g stroke="#52716d" stroke-width="1" opacity=".4"><path d="M0 25H480M0 65H480M0 105H480"/></g>
+              <path d="M0 102 C30 92 42 95 70 78 S110 56 135 70 S180 108 210 87 S250 42 280 51 S330 91 355 67 S410 28 480 39 V150H0Z" fill="url(#chartFill)"/>
+              <path d="M0 102 C30 92 42 95 70 78 S110 56 135 70 S180 108 210 87 S250 42 280 51 S330 91 355 67 S410 28 480 39" fill="none" stroke="#70dfbf" stroke-width="3" stroke-linecap="round"/>
+              <path d="M0 119 C35 115 45 104 75 110 S120 124 150 105 S195 98 225 110 S270 119 300 100 S345 107 375 94 S430 89 480 81" fill="none" stroke="#7da8e1" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>
+            </svg>
+            <div class="dash-legend"><span><i></i>الگوی مصرف</span><span><i style="background:#7da8e1"></i>بازه هدف</span></div>
+          </div>
+        </div>
+        <div class="dash-foot">نمای مفهومی داشبورد؛ داده یا عملکرد عملیاتی را نمایش نمی‌دهد.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section gas" id="gas">
+  <div class="container detail-grid reverse">
+    <div class="detail-copy reveal">
+      <div class="eyebrow">۰۴ / راهکار گاز <span class="en">RESIDENTIAL GAS EFFICIENCY</span></div>
+      <h2>با گرمای ما؛<br><span>مدیریت هوشمند مصرف گاز</span></h2>
+      <p>پلتفرم پشتیبان اجرای طرح‌های کاروری گاز نوع دو؛ با محوریت مشارکت خانوار، ثبت داده معتبر، مقایسه مصرف با خط مبنا و تعریف مشوق برای صرفه‌جویی قابل سنجش.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4 3.2-6 8-6s7.5 2 8 6"/></svg></span><div><b>پرونده مشترک</b><small>ثبت اطلاعات اشتراک و احراز هویت.</small></div></div>
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h4m-4 4h8"/></svg></span><div><b>ثبت قرائت</b><small>دریافت عدد و تصویر کنتور و بررسی مغایرت.</small></div></div>
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M7 14l4-4 3 3 5-7"/></svg></span><div><b>محاسبه صرفه‌جویی</b><small>مقایسه با خط مبنا و تعدیلات معتبر.</small></div></div>
+        <div class="feature"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg></span><div><b>پاداش و صحه‌گذاری</b><small>کنترل کیفیت، گزارش و مشوق مبتنی بر عملکرد.</small></div></div>
+      </div>
+      <a class="btn btn-primary" href="https://bagarmayema.ir/" target="_blank" rel="noopener noreferrer">ورود به وب‌سایت با گرمای ما <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="detail-visual reveal delay-1">
+      <div class="meter-card">
+        <div class="meter-top"><div class="meter-brand"><i></i> با گرمای ما <span style="font-weight:500;color:#967e6c">/ پرونده انرژی</span></div><span class="meter-status">نمای مفهومی</span></div>
+        <div class="meter-screen"><span>ثبت قرائت کنتور</span><div class="meter-number">000 255</div><small>مترمکعب · نمونه نمایشی</small></div>
+        <div class="meter-process">
+          <div class="meter-step"><i>01</i><b>ثبت اطلاعات</b><small>عدد کنتور و تصویر</small></div>
+          <div class="meter-step"><i>02</i><b>کنترل و تحلیل</b><small>مقایسه با خط مبنا</small></div>
+          <div class="meter-step"><i>03</i><b>گزارش عملکرد</b><small>صحه‌گذاری و مشوق</small></div>
+        </div>
+        <div class="visual-note">تصویرسازی رابط کاربری؛ اعداد و وضعیت‌ها صرفاً نمونه گرافیکی هستند.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">۰۵ / مدل عملیاتی</div><h2>از ثبت‌نام تا <span>صرفه‌جویی قابل سنجش</span></h2></div>
+      <p>یک چرخه شفاف و قابل ردیابی؛ از ورود مشترک تا ارزیابی نتیجه و گزارش به ذی‌نفعان.</p>
+    </div>
+    <div class="process-track">
+      <article class="process-step reveal"><div class="process-number">01</div><h3>جذب و ثبت‌نام</h3><p>معرفی طرح، ایجاد پرونده و احراز هویت مشترکین.</p></article>
+      <article class="process-step reveal delay-1"><div class="process-number">02</div><h3>تعیین خط مبنا</h3><p>جمع‌آوری سوابق و تعریف مصرف مرجع با قواعد معتبر.</p></article>
+      <article class="process-step reveal delay-2"><div class="process-number">03</div><h3>مداخله و مشارکت</h3><p>آموزش، اطلاع‌رسانی و توصیه‌های متناسب با مصرف.</p></article>
+      <article class="process-step reveal delay-3"><div class="process-number">04</div><h3>کنترل و صحه‌گذاری</h3><p>کنترل کیفیت داده و محاسبه عملکرد بر اساس روش توافق‌شده.</p></article>
+      <article class="process-step reveal"><div class="process-number">05</div><h3>مشوق و گزارش</h3><p>ارزیابی نتایج و ارائه گزارش به مشترک و سازمان.</p></article>
+    </div>
+    <div class="process-foot reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg><span>اصل کلیدی: هر ادعای صرفه‌جویی باید به داده معتبر، روش محاسبه روشن و فرایند صحه‌گذاری قابل پیگیری متصل باشد.</span></div>
+  </div>
+</section>
+
+<section class="section architecture" id="architecture">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">۰۶ / معماری مفهومی</div><h2>یکپارچگی بین <span>مشترک، عملیات و مدیریت</span></h2></div>
+      <p>معماری هدف برای استقرار سازمانی و توسعه تدریجی سرویس‌ها؛ با تفکیک نقش‌ها و جریان داده.</p>
+    </div>
+    <div class="architecture-grid">
+      <div class="arch-column reveal">
+        <div class="arch-label">INTERACTION LAYER</div><h3>نقاط ارتباطی</h3>
+        <div class="arch-item"><i></i><div><b>مشترکین</b><small>وب‌اپ، ثبت اطلاعات و اطلاع‌رسانی</small></div></div>
+        <div class="arch-item"><i></i><div><b>اپراتور و کارشناسان</b><small>کارتابل، بررسی و گردش کار</small></div></div>
+        <div class="arch-item"><i></i><div><b>منابع داده</b><small>اطلاعات کنتور و سوابق مصرف</small></div></div>
+      </div>
+      <div class="arch-column core reveal delay-1">
+        <div class="arch-label">PLATFORM CORE</div><h3>هسته پلتفرم</h3>
+        <div class="arch-item"><i></i><div><b>هویت و دسترسی</b><small>احراز هویت و تفکیک نقش‌ها</small></div></div>
+        <div class="arch-item"><i></i><div><b>موتور تحلیل مصرف</b><small>خط مبنا، قواعد و کنترل کیفیت</small></div></div>
+        <div class="arch-item"><i></i><div><b>گردش کار اجرایی</b><small>مدیریت پرونده و صحه‌گذاری</small></div></div>
+      </div>
+      <div class="arch-column reveal delay-2">
+        <div class="arch-label">INSIGHT & OUTPUT</div><h3>خروجی‌ها</h3>
+        <div class="arch-item"><i></i><div><b>داشبورد مدیریتی</b><small>شاخص‌ها و روند عملکرد</small></div></div>
+        <div class="arch-item"><i></i><div><b>گزارش‌های اجرایی</b><small>گزارش مشارکت و صرفه‌جویی</small></div></div>
+        <div class="arch-item"><i></i><div><b>یکپارچه‌سازی</b><small>API و تبادل داده مجاز</small></div></div>
+      </div>
+    </div>
+    <p class="arch-note reveal">این نمودار معماری هدف و چارچوب پیشنهادی است؛ به‌معنای تأیید استقرار یا عملیاتی بودن تمام اجزا در همه پروژه‌ها نیست.</p>
+  </div>
+</section>
+
+<section class="section calculator" id="calculator">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">۰۷ / ابزار تعاملی</div><h2>اثر یک برنامه <span>صرفه‌جویی خانگی</span></h2></div>
+      <p>پارامترهای سناریو را تغییر دهید و برآورد نظری صرفه‌جویی ماهانه را در لحظه مشاهده کنید.</p>
+    </div>
+    <div class="calc-layout">
+      <div class="calc-panel reveal">
+        <div class="calc-intro"><h3>تنظیم پارامترهای سناریو</h3><span class="demo-pill">سناریوی فرضی</span></div>
+        <div class="range-field"><div class="range-head"><label for="households">جامعه هدف</label><output id="households-out" for="households">۱۵٬۰۰۰ خانوار</output></div><input id="households" type="range" min="1000" max="30000" step="500" value="15000"><div class="range-limits"><span>۱٬۰۰۰ خانوار</span><span>۳۰٬۰۰۰ خانوار</span></div></div>
+        <div class="range-field"><div class="range-head"><label for="participation">نرخ مشارکت</label><output id="participation-out" for="participation">۲۰٪</output></div><input id="participation" type="range" min="0" max="100" step="5" value="20"><div class="range-limits"><span>۰٪</span><span>۱۰۰٪</span></div></div>
+        <div class="range-field"><div class="range-head"><label for="baseline">خط مبنای ماهانه هر خانوار</label><output id="baseline-out" for="baseline">۳۰۰ مترمکعب</output></div><input id="baseline" type="range" min="50" max="600" step="10" value="300"><div class="range-limits"><span>۵۰ مترمکعب</span><span>۶۰۰ مترمکعب</span></div></div>
+        <div class="range-field"><div class="range-head"><label for="saving">نرخ کاهش مصرف فرضی</label><output id="saving-out" for="saving">۱۰٪</output></div><input id="saving" type="range" min="0" max="30" step="1" value="10"><div class="range-limits"><span>۰٪</span><span>۳۰٪</span></div></div>
+      </div>
+      <div class="calc-result reveal delay-1" aria-live="polite">
+        <div><div class="calc-result-label">صرفه‌جویی ماهانه برآوردی</div><div class="calc-total" id="calc-total">۹۰٬۰۰۰</div><div class="calc-unit">مترمکعب گاز در ماه</div></div>
+        <div><div class="calc-divider"></div><div class="calc-breakdown"><div><span>خانوار مشارکت‌کننده</span><b id="calc-joined">۳٬۰۰۰</b></div><div><span>صرفه‌جویی هر خانوار</span><b id="calc-per-house">۳۰ م³</b></div></div><div class="calc-bar"><span id="calc-bar"></span></div><div class="calc-foot">فرمول: تعداد خانوار × نرخ مشارکت × مصرف مبنا × نرخ کاهش. این محاسبه سناریوی نظری است؛ نتیجه واقعی به شرایط اقلیمی، داده‌های معتبر و روش صحه‌گذاری بستگی دارد.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cooperation" id="cooperation">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">۰۸ / همکاری سازمانی</div><h2>از یک پایلوت هدفمند تا <span>توسعه مقیاس</span></h2></div>
+      <p>پیشنهاد همکاری با هلدینگ‌ها و صنایع برای طراحی برنامه داوطلبانه مدیریت مصرف در جامعه کارکنان و ارزیابی نتیجه بر پایه داده.</p>
+    </div>
+    <div class="pilot-grid">
+      <article class="pilot-card reveal"><small>جامعه هدف نمونه</small><div class="pilot-number">15,000</div><b>اشتراک خانگی</b><p>تعریف جامعه هدف و طراحی مسیر مشارکت کارکنان.</p></article>
+      <article class="pilot-card reveal delay-1"><small>مرحله نخست پیشنهادی</small><div class="pilot-number">3,000</div><b>ثبت‌نام هدف‌گذاری‌شده</b><p>شروع محدود برای ارزیابی تجربه کاربر و کیفیت داده.</p></article>
+      <article class="pilot-card reveal delay-2"><small>معیار عبور از پایلوت</small><div class="pilot-number">KPI</div><b>اندازه‌گیری عملکرد</b><p>نرخ مشارکت، کیفیت داده، صرفه‌جویی معتبر و رضایت.</p></article>
+    </div>
+    <div class="pilot-callout reveal">
+      <div><h3>گام بعدی؛ تعریف مسئله و طراحی پایلوت</h3><p>تعیین جامعه هدف، توافق بر روش ارزیابی، تعریف مسئولیت‌ها و طراحی برنامه اجرایی؛ سپس تصمیم‌گیری برای توسعه بر اساس نتایج صحه‌گذاری‌شده.</p></div>
+      <a class="btn btn-primary" href="#calculator">بررسی سناریوی صرفه‌جویی <span aria-hidden="true">←</span></a>
+    </div>
+    <p class="disclaimer">شفافیت محتوا: اعداد ۱۵٬۰۰۰ و ۳٬۰۰۰، اهداف پیشنهادی برای یک پایلوت نمونه‌اند و به‌معنای قرارداد منعقدشده یا ثبت‌نام انجام‌شده نیستند. نمودارها و نماهای محصول در این صفحه تصویرسازی مفهومی هستند؛ قابلیت‌ها و معماری باید متناسب با دامنه هر پروژه نهایی شوند. سوابق اجرایی، آمار و اطلاعات ثبتی پس از تأیید مستندات رسمی به صفحه افزوده خواهند شد.</p>
+  </div>
+</section>
 </main>
-<footer><div class="progress" id="progress"></div><div class="foot-right"><button id="prev" class="navbtn" aria-label="اسلاید قبل">→</button><button id="next" class="navbtn" aria-label="اسلاید بعد">←</button><span class="counter" id="count">01 / 11</span></div><span class="page-title" id="pageTitle"></span><div class="foot-left"><span class="foot-hint">← → حرکت · F تمام‌صفحه · O فهرست</span><span class="en">V.01</span></div></footer>
-<div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="فهرست اسلایدها"><div class="overview-panel"><div class="overview-head"><h3>فهرست ارائه</h3><button class="plain" id="closeOverview">بستن ×</button></div><div class="overview-grid" id="overviewGrid"></div></div></div>
-<script>
-(()=>{const $=id=>document.getElementById(id), slides=[...document.querySelectorAll('.slide')], fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});let index=0,read=false,returnFocus=null;const pad=n=>String(n).padStart(2,'0');function update(){slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',(!read&&i!==index).toString());if(!read)s.inert=i!==index;else s.inert=false});$('count').textContent=pad(index+1)+' / '+pad(slides.length);$('pageTitle').textContent=slides[index].dataset.title;$('progress').style.width=(index+1)/slides.length*100+'%';$('prev').disabled=index===0;$('next').disabled=index===slides.length-1;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.group===slides[index].dataset.group));document.querySelectorAll('#overviewGrid button').forEach((b,i)=>b.classList.toggle('current',i===index));history.replaceState(null,'','#slide-'+(index+1))}function go(i,scroll=true){index=Math.max(0,Math.min(slides.length-1,i));update();if(read&&scroll)slides[index].scrollIntoView({behavior:'smooth',block:'start'});else if(!read)slides[index].scrollTop=0}document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.jump)));document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(index+1)));$('next').onclick=()=>go(index+1);$('prev').onclick=()=>go(index-1);function open(){returnFocus=document.activeElement;$('overview').classList.add('open');$('closeOverview').focus()}function close(){$('overview').classList.remove('open');returnFocus?.focus()}$('overviewBtn').onclick=open;$('closeOverview').onclick=close;$('overview').onclick=e=>{if(e.target===$('overview'))close()};slides.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.querySelector('span').textContent=s.dataset.title;b.onclick=()=>{close();go(i)};$('overviewGrid').append(b)});async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('تمام‌صفحه در این مرورگر در دسترس نیست.');}catch{alert('مرورگر اجازه تمام‌صفحه شدن را نداد.')}}$('full').onclick=fullscreen;$('mode').onclick=()=>{read=!read;document.body.classList.toggle('read-mode',read);$('mode').textContent=read?'حالت اسلاید':'حالت مطالعه';update();if(read)slides[index].scrollIntoView({block:'start'});else window.scrollTo(0,0)};const observer=new IntersectionObserver(entries=>{if(!read)return;let vis=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(vis){index=slides.indexOf(vis.target);update()}},{rootMargin:'-70px 0px -65px 0px',threshold:.45});slides.forEach(s=>observer.observe(s));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('overview').classList.contains('open')){close();return}if($('overview').classList.contains('open'))return;if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable||e.altKey||e.ctrlKey||e.metaKey)return;switch(e.key){case 'ArrowLeft':case 'PageDown':e.preventDefault();go(index+1);break;case 'ArrowRight':case 'PageUp':e.preventDefault();go(index-1);break;case 'Home':e.preventDefault();go(0);break;case 'End':e.preventDefault();go(slides.length-1);break;case 'f':case 'F':fullscreen();break;case 'o':case 'O':open();break;case ' ':if(e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();go(index+1)}break}});let touch=null;$('deck').addEventListener('touchstart',e=>{if(e.target.closest('input,button,a'))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY]},{passive:true});$('deck').addEventListener('touchend',e=>{if(!touch||read)return;let dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.6)go(index+(dx<0?1:-1))},{passive:true});function calc(){let h=+$('households').value,p=+$('participation').value,b=+$('baseline').value,s=+$('saving').value,n=h*p/100,each=b*s/100;$('oH').textContent=fa.format(h)+' خانوار';$('oP').textContent=fa.format(p)+'٪';$('oB').textContent=fa.format(b)+' م³';$('oS').textContent=fa.format(s)+'٪';$('total').textContent=fa.format(n*each);$('joined').textContent=fa.format(n);$('each').textContent=fa.format(each)+' م³';$('savebar').style.width=p*s/100+'%';$('share').textContent=fa.format(p*s/100)+'٪ از مصرف مبنای کل جامعه هدف (فرضی)'}['households','participation','baseline','saving'].forEach(id=>$(id).addEventListener('input',calc));$('print').onclick=()=>window.print();let hash=location.hash.match(/^#slide-(\d+)$/);go(hash?+hash[1]-1:0);calc()})();
-</script></body></html>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="#home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#0c7467"/><path d="M7 34 23.5 9 41 34H7Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m15 22 8.5 5.5L32 21M23.5 9v18.5" fill="none" stroke="#9ce7cf" stroke-width="2" stroke-linecap="round"/><circle cx="23.5" cy="9" r="2.5" fill="#f4c77a"/></svg>
+      <span><b>پیشتازان پردازش هوشمند دماوند</b><small>DAMAVAND TECHNOLOGY</small></span>
+    </a>
+    <div class="footer-meta">فناوری در خدمت آینده انرژی<br>© <span id="year">2026</span> DAMAVAND · تمامی حقوق محفوظ است.</div>
+  </div>
+</footer>
+<script src="./app.js" defer></script>
+</body>
+</html>
