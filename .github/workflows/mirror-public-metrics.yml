@@ -60,6 +60,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -a index.html fa en ar assets i18n.js robots.txt sitemap.xml .nojekyll _site/
+          cp -a damavand-presentation _site/
           rm -rf _site/assets/data/metrics-history
       - uses: actions/upload-pages-artifact@v3
         with:
