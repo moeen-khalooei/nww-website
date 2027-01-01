@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "updated": "2027-01-01T09:41:35Z",
+  "updated": "2027-01-01T17:46:33Z",
   "messages": {
-    "count": 1400700,
+    "count": 1413519,
     "start": "2026-06-11",
     "end": "2027-01-01"
   },
   "report": {
     "start": "2026-12-19",
     "end": "2026-12-25",
-    "groups": 508,
+    "groups": 509,
     "companies": 35
   },
   "current": {
-    "groups": 507,
-    "comparable": 506,
-    "expected_person_days": 42000,
-    "overall_person_days": 34048,
-    "overall": 81.07,
+    "groups": 508,
+    "comparable": 507,
+    "expected_person_days": 41986,
+    "overall_person_days": 35981,
+    "overall": 85.7,
     "start": "2026-12-26",
     "end": "2027-01-01",
     "elapsed": 7,
@@ -29,104 +29,104 @@
       "groups": 10,
       "comparable": 10,
       "expected_person_days": 4487,
-      "overall_person_days": 4054,
-      "overall": 90.35,
+      "overall_person_days": 4290,
+      "overall": 95.61,
       "start": "2026-12-26",
       "end": "2027-01-01",
       "elapsed": 7,
       "method": "latest_active_roster",
       "provisional": true,
-      "messages": 9633,
+      "messages": 10336,
       "districts": [
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 511,
-          "overall_person_days": 443,
-          "overall": 86.69,
+          "overall_person_days": 470,
+          "overall": 91.98,
           "name": "بانه",
-          "messages": 633
+          "messages": 678
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 308,
-          "overall_person_days": 284,
-          "overall": 92.21,
+          "overall_person_days": 295,
+          "overall": 95.78,
           "name": "بیجار",
-          "messages": 957
+          "messages": 1012
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 266,
-          "overall_person_days": 241,
-          "overall": 90.6,
+          "overall_person_days": 263,
+          "overall": 98.87,
           "name": "دهگلان",
-          "messages": 391
+          "messages": 420
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 518,
-          "overall_person_days": 463,
-          "overall": 89.38,
+          "overall_person_days": 492,
+          "overall": 94.98,
           "name": "دیواندره",
-          "messages": 692
+          "messages": 759
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 371,
-          "overall_person_days": 336,
-          "overall": 90.57,
+          "overall_person_days": 369,
+          "overall": 99.46,
           "name": "سروآباد",
-          "messages": 486
+          "messages": 530
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 742,
-          "overall_person_days": 705,
-          "overall": 95.01,
+          "overall_person_days": 729,
+          "overall": 98.25,
           "name": "سقز",
-          "messages": 2424
+          "messages": 2539
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 469,
-          "overall_person_days": 412,
-          "overall": 87.85,
+          "overall_person_days": 436,
+          "overall": 92.96,
           "name": "سنندج",
-          "messages": 683
+          "messages": 739
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 399,
-          "overall_person_days": 378,
-          "overall": 94.74,
+          "overall_person_days": 398,
+          "overall": 99.75,
           "name": "قروه",
-          "messages": 1313
+          "messages": 1387
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 504,
-          "overall_person_days": 414,
-          "overall": 82.14,
+          "overall_person_days": 440,
+          "overall": 87.3,
           "name": "مریوان",
-          "messages": 1023
+          "messages": 1091
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 399,
-          "overall_person_days": 378,
-          "overall": 94.74,
+          "overall_person_days": 398,
+          "overall": 99.75,
           "name": "کامیاران",
-          "messages": 1031
+          "messages": 1181
         }
       ]
     }
