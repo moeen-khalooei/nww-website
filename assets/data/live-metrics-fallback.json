@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-31T21:26:34Z",
+  "updated": "2027-01-01T02:01:33Z",
   "messages": {
-    "count": 1387258,
+    "count": 1388585,
     "start": "2026-06-11",
     "end": "2027-01-01"
   },
@@ -15,9 +15,9 @@
   "current": {
     "groups": 507,
     "comparable": 506,
-    "expected_person_days": 41937,
-    "overall_person_days": 30878,
-    "overall": 73.63,
+    "expected_person_days": 41923,
+    "overall_person_days": 30904,
+    "overall": 73.72,
     "start": "2026-12-26",
     "end": "2027-01-01",
     "elapsed": 7,
@@ -28,15 +28,15 @@
     "kurdistan": {
       "groups": 10,
       "comparable": 10,
-      "expected_person_days": 4494,
-      "overall_person_days": 3678,
-      "overall": 81.84,
+      "expected_person_days": 4487,
+      "overall_person_days": 3680,
+      "overall": 82.01,
       "start": "2026-12-26",
       "end": "2027-01-01",
       "elapsed": 7,
       "method": "latest_active_roster",
       "provisional": true,
-      "messages": 8877,
+      "messages": 8879,
       "districts": [
         {
           "groups": 1,
@@ -87,19 +87,19 @@
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 742,
-          "overall_person_days": 623,
-          "overall": 83.96,
+          "overall_person_days": 624,
+          "overall": 84.1,
           "name": "سقز",
-          "messages": 2187
+          "messages": 2188
         },
         {
           "groups": 1,
           "comparable": 1,
           "expected_person_days": 469,
-          "overall_person_days": 376,
-          "overall": 80.17,
+          "overall_person_days": 377,
+          "overall": 80.38,
           "name": "سنندج",
-          "messages": 638
+          "messages": 639
         },
         {
           "groups": 1,
@@ -113,9 +113,9 @@
         {
           "groups": 1,
           "comparable": 1,
-          "expected_person_days": 511,
+          "expected_person_days": 504,
           "overall_person_days": 380,
-          "overall": 74.36,
+          "overall": 75.4,
           "name": "مریوان",
           "messages": 951
         },
